@@ -1,0 +1,119 @@
+# Scoring Criteria v6
+
+# =============================================================================
+# CORE CRITERIA (for AI agents and designers)
+# =============================================================================
+
+principles:
+  - "Allocate down the tree: project → topics → components → questions"
+  - "Self-similar at every level: allocate, expect, score"
+  - "Expectations are rule-based: universal or category choice"
+  - "Importance is relative to siblings at each level"
+  - "Missing expected items score 0%, not excluded"
+
+allocation:
+  pattern: "Weight = (importance / Σ sibling importance) × parent allocation"
+  
+  levels:
+    project: "100% allocation to topics"
+    topic: "Topic allocation to applicable components"
+    component: "Component allocation to questions equally"
+
+expectations:
+  universal: "Expected for every project; missing = 0%"
+  category_choice: "At least one from category expected; none = 0% for category"
+  guidance: "Every component should be universal or part of a category"
+
+scales:
+  topic_importance:
+    5: "Critical - project viability depends on this"
+    4: "Essential - must be resolved for financing"
+    3: "Important - required but with flexibility"
+    2: "Secondary - affects quality not viability"
+    1: "Minor - nice to have"
+
+  component_importance:
+    5: "Dominant - primary driver of topic risk"
+    4: "Major - significant contributor"
+    3: "Moderate - meaningful but not dominant"
+    2: "Supporting - contributes but less critical"
+    1: "Minor - small contribution"
+
+calculation:
+  question: "1 if passed, 0 if failed"
+  component: "passed / total questions"
+  topic: "Σ(component_score × weight) / Σ(weight)"
+  overall: "Σ(topic_score × topic_weight)"
+
+# =============================================================================
+# HUMAN GUIDE (for users setting weights)
+# =============================================================================
+
+human_guide:
+  overview: |
+    You're deciding how much each topic and component matters to your assessment.
+    The 1-5 scale converts to percentages automatically.
+    Your job is to reflect what's important for your use case.
+
+  topic_weights:
+    what_you_decide: "How important is each topic relative to other topics?"
+    
+    how_to_think: |
+      Imagine two projects, identical except one has issues in CAPITAL and the 
+      other has issues in OPERATIONS. Which concerns you more? That intuition
+      is your topic importance.
+    
+    practical_tips:
+      - "Start with all topics at 3, then adjust up or down"
+      - "Critical topics for financing (CAPITAL, OFFTAKE, INTERCONNECTION) often rate 4-5"
+      - "Supporting topics (INSURANCE, OPERATIONS) might rate 2-3"
+      - "Your weights should reflect YOUR priorities, not a universal standard"
+
+  component_weights:
+    what_you_decide: "How important is each component relative to others in its topic?"
+    
+    how_to_think: |
+      Within a topic, which components drive the most risk? If CAPITAL topic
+      matters, does CONSTRUCTION_DEBT matter more than TAX_CREDITS for your deal?
+    
+    relative_awareness: |
+      Importance is relative to siblings. A component rated "3" in a topic with
+      2 other components gets a larger share than "3" in a topic with 10 components.
+      
+      When setting importance, glance at how many siblings exist:
+      - Few siblings (2-3): use the full 1-5 range to differentiate
+      - Many siblings (5+): a "3" naturally gets diluted, which may be fine
+    
+    synthesis_components: |
+      Synthesis components validate integration across the topic. They're typically
+      "supporting" (1-2) rather than "dominant" (4-5). Set them lower in topics
+      with few components to avoid over-weighting validation vs. core assessment.
+
+  category_choices:
+    what_they_are: |
+      Some components are alternatives (RESOURCE_SOLAR vs RESOURCE_WIND).
+      A project needs at least one from the category, but not all.
+    
+    how_they_work: |
+      - If you have RESOURCE_SOLAR, you don't need RESOURCE_WIND
+      - If you have neither, the category is missing and scores 0%
+      - Category choices ensure fairness across project types
+    
+    capital_source_example: |
+      The capital_source category includes EQUITY, CONSTRUCTION_DEBT, TERM_DEBT, 
+      TAX_EQUITY, and TAX_CREDITS. Every project has at least EQUITY, so this 
+      category is always satisfied. Debt and tax structures become additional 
+      options a project might have.
+
+  quick_start:
+    step_1: "Set all topic importance to 3"
+    step_2: "Adjust topics up (4-5) or down (1-2) based on your priorities"
+    step_3: "For components, start with the defaults in the scoring list"
+    step_4: "Adjust components if you have specific views on relative importance"
+    step_5: "Review synthesis components—lower them in thin topics"
+
+  common_adjustments:
+    conservative_lender: "Raise CAPITAL, OFFTAKE, INTERCONNECTION; lower SPONSOR"
+    developer_self_check: "Raise PERMITTING, CONSTRUCTION; treat evenly otherwise"
+    early_stage_screen: "Raise SITE, RESOURCE, PERMITTING; lower OPERATIONS, INSURANCE"
+

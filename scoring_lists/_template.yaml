@@ -1,0 +1,20 @@
+# Scoring List
+
+# Scale: 5=Critical, 4=Essential, 3=Important, 2=Secondary, 1=Minor
+topic_importance:
+  # TOPIC: 1-5
+
+# Scale: 5=Dominant, 4=Major, 3=Moderate, 2=Supporting, 1=Minor
+component_importance:
+  # COMPONENT: 1-5
+
+# What applies to every project
+expectations:
+  universal:
+    # - COMPONENT
+
+  # Groups where at least one must apply
+  category_choice:
+    # category_name:
+    #   - COMPONENT
+    #   - COMPONENT

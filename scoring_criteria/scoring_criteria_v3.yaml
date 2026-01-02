@@ -1,0 +1,137 @@
+# Scoring Criteria v3
+
+principles:
+  - "Allocate down the tree"
+  - "0 instances = excluded, weight redistributes to siblings"
+  - "Topic weights are the primary user input"
+  - "Magnitude is an optional refinement, not required"
+
+# =============================================================================
+# LAYER MODEL
+# =============================================================================
+
+layers:
+  project:
+    allocation: 100%
+
+  topic:
+    parent: "project"
+    input: "topic_importance (1-5)"
+    normalization: "within project"
+
+  component:
+    parent: "topic"
+    input: "component_importance (1-5)"
+    normalization: "within topic, among applicable components"
+
+  instance:
+    parent: "component"
+    normalization: "equal split of component allocation"
+
+  question:
+    parent: "instance"
+    normalization: "equal split of instance allocation"
+
+formula: |
+  At every level:
+    contribution = importance × (instances > 0 ? 1 : 0)
+    weight = (contribution / Σ(contributions)) × parent_allocation
+
+# =============================================================================
+# 0-INSTANCE HANDLING
+# =============================================================================
+
+zero_instances:
+  principle: "If a component has 0 instances, it's excluded from scoring"
+  
+  behavior:
+    contribution: 0
+    effect: "Weight redistributes to sibling components"
+  
+  uniformity: |
+    This is NOT a special case. The formula handles it naturally:
+    - contribution = importance × 0 = 0
+    - Component doesn't appear in denominator
+    - Same math as N > 0, just with N = 0
+
+# =============================================================================
+# IMPORTANCE SCALES
+# =============================================================================
+
+scales:
+  topic_importance:
+    5: "Critical - project viability depends on this"
+    4: "Essential - must be resolved for financing"
+    3: "Important - required but with flexibility"
+    2: "Secondary - affects quality not viability"
+    1: "Minor - nice to have"
+
+  component_importance:
+    5: "Dominant - primary driver of topic risk"
+    4: "Major - significant contributor"
+    3: "Moderate - meaningful but not dominant"
+    2: "Supporting - contributes but less critical"
+    1: "Minor - small contribution"
+
+# =============================================================================
+# MAGNITUDE (Optional Refinement)
+# =============================================================================
+
+magnitude:
+  status: "Optional refinement, not required"
+  
+  when_to_use:
+    - "$ exposure varies significantly within topic"
+    - "$ correlates with risk importance"
+    - "Verified $ data is available"
+  
+  scope: "Within topic only"
+  
+  formula: |
+    structural_share = structural_weight / group_sum
+    magnitude_share = instance_magnitude / group_magnitude_sum
+    blended_share = (1-M) × structural_share + M × magnitude_share
+    effective_weight = blended_share × group_sum
+  
+  M_default: 1.0
+  
+  recommended_topics:
+    - CAPITAL (debt/equity/ITC split matters)
+    - OFFTAKE (contracted/merchant split matters)
+
+# =============================================================================
+# SCORE CALCULATION
+# =============================================================================
+
+calculation:
+  question: "1 if passed, 0 if failed"
+  instance: "passed / total questions"
+  component: "average of instance scores (or magnitude-weighted if applicable)"
+  topic: "weighted average of component scores"
+  overall: "weighted average across all applicable components"
+
+# =============================================================================
+# SEPARATION OF CONCERNS
+# =============================================================================
+
+separation:
+  component_design:
+    focus: "What questions need to be asked"
+    decides:
+      - "Component boundaries (what's assessed together)"
+      - "Question content"
+      - "Technology-specific variations"
+    does_not_decide:
+      - "Scoring weights"
+      - "Magnitude relevance"
+      - "Optionality rules"
+  
+  scoring_design:
+    focus: "How to weight and aggregate scores"
+    decides:
+      - "Topic and component importance ratings"
+      - "Which components are magnitude-relevant"
+      - "How to handle 0 instances"
+    does_not_decide:
+      - "What questions to ask"
+      - "Component boundaries"

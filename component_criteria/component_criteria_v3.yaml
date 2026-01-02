@@ -1,0 +1,88 @@
+# Component Definition Criteria (v3)
+#
+# Changes from v2:
+#   - #7 and #8 get clearer tests for practical application
+#   - #10 revised: "Recognizable Topics" now includes universality and "project finance workstreams"
+
+project_level:
+  criteria:
+    - id: 1
+      name: "No Orphaned Questions"
+      criterion: "Every important risk should have a clear component home"
+      
+    - id: 2
+      name: "No Overlapping Risks"
+      criterion: "Components don't overlap risks with each other"
+      
+    - id: 7
+      name: "Domain Generalization"
+      criterion: "Components should generalize across project types where risks are shared"
+      test: "Would the same questions apply regardless of technology?"
+      
+    - id: 8
+      name: "Specificity When Risks Differ"
+      criterion: "Components may split when risks substantially differ across project types"
+      test: "Would a single score obscure meaningful differences?"
+      note: "Secondary to consolidation; split only when necessary"
+      
+    - id: 9
+      name: "One Topic Per Component"
+      criterion: "Components belong to exactly one topic area"
+      
+    - id: 10
+      name: "Recognizable Topics"
+      criterion: "Topics are project finance workstreams that every project engages with"
+
+component_level:
+  criteria:
+    - id: 3
+      name: "Document-Interested, Not Document-Centric"
+      criterion: "Components represent domain concepts, not just documents"
+      
+    - id: 4
+      name: "Single Domain Concept"
+      criterion: "Components represent a coherent concept whose risks evolve together"
+      test: "If '[component] is on track,' does that imply progress on all sub-risks?"
+      
+    - id: 5
+      name: "Small Enough"
+      criterion: "Components should be as granular as possible while remaining material"
+      note: "Favor splitting when sub-concepts can stand alone"
+      
+    - id: 6
+      name: "Coherent Under One Heading"
+      criterion: "Components should consolidate risks that belong together conceptually"
+      test: "Would a project manager track these as one workstream?"
+      note: "Favor consolidation; 8-12 related risks often better than 3 sparse components"
+      
+    - id: 11
+      name: "Real Project Fact"
+      criterion: "Components correspond to things that persist through the project lifecycle"
+      
+    - id: 12
+      name: "One Financial Line Item"
+      criterion: "Components with financial impact should map to a single line item where possible"
+
+scope_boundaries:
+  criteria:
+    - id: 14
+      name: "Risk Assessment Layer Only"
+      criterion: "Components assess execution risk, not NPV quality or investor fit"
+      in_scope: "Will the project achieve its projected outcomes?"
+      out_of_scope: "What are the returns? Should I invest?"
+    
+    - id: 15
+      name: "Standalone vs Embedded"
+      criterion: "Risks that validate other components should be embedded, not standalone"
+      embed_when: "Risk is triggered by or validates another component"
+      standalone_when: "Risk has its own lifecycle and counterparties"
+    
+    - id: 16
+      name: "Project Facts Only"
+      criterion: "Components assess project facts, not external market or policy context"
+
+cross_cutting:
+  criteria:
+    - id: 13
+      name: "Cross-Cutting Resolution"
+      criterion: "Cross-cutting risks have explicit resolution: embed, standalone, or synthesis"

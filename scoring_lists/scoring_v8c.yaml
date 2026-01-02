@@ -1,0 +1,773 @@
+# Scoring List v8c
+# Self-similar layer model per scoring_criteria_v2.yaml
+#
+# Pattern at every layer:
+#   weight = (my_importance / Σ(sibling_importance)) × parent_allocation
+
+# =============================================================================
+# LAYER 0: PROJECT
+# =============================================================================
+
+project:
+  allocation: 100%
+
+# =============================================================================
+# LAYER 1: TOPICS
+# Normalized to project allocation (100%)
+# =============================================================================
+
+topic_layer:
+  inputs:
+    SITE: 4
+    PERMITTING: 5
+    RESOURCE: 4
+    OFFTAKE: 5
+    CAPITAL: 5
+    CONSTRUCTION: 4
+    INTERCONNECTION: 5
+    OPERATIONS: 3
+    INSURANCE: 3
+    SPONSOR: 3
+    PROJECT: 4
+    # Sum: 45
+
+  weights:  # = importance / 45 × 100%
+    SITE: 8.89%
+    PERMITTING: 11.11%
+    RESOURCE: 8.89%
+    OFFTAKE: 11.11%
+    CAPITAL: 11.11%
+    CONSTRUCTION: 8.89%
+    INTERCONNECTION: 11.11%
+    OPERATIONS: 6.67%
+    INSURANCE: 6.67%
+    SPONSOR: 6.67%
+    PROJECT: 8.89%
+    # Sum: 100.00%
+
+# =============================================================================
+# LAYER 2: COMPONENTS
+# Normalized to parent topic's allocation
+# =============================================================================
+
+component_layer:
+  
+  # -------------------------------------------------------------------------
+  # SITE (8.89%)
+  # -------------------------------------------------------------------------
+  SITE:
+    inputs:
+      LAND_CONTROL: 5
+      SITE_CHARACTERISTICS: 4
+      CONTAMINATION: 3
+      PROTECTED_RESOURCES: 4
+      SITE_MITIGATION: 2
+      SITE_SYNTHESIS: 3
+      # Sum: 21
+    
+    weights:  # = importance / 21 × 8.89%
+      LAND_CONTROL: 2.12%
+      SITE_CHARACTERISTICS: 1.69%
+      CONTAMINATION: 1.27%
+      PROTECTED_RESOURCES: 1.69%
+      SITE_MITIGATION: 0.85%
+      SITE_SYNTHESIS: 1.27%
+      # Sum: 8.89%
+
+  # -------------------------------------------------------------------------
+  # PERMITTING (11.11%)
+  # -------------------------------------------------------------------------
+  PERMITTING:
+    inputs:
+      LOCAL_APPROVALS: 5
+      MAJOR_REVIEWS: 4
+      PERMITTING_SYNTHESIS: 3
+      # Sum: 12
+    
+    weights:  # = importance / 12 × 11.11%
+      LOCAL_APPROVALS: 4.63%
+      MAJOR_REVIEWS: 3.70%
+      PERMITTING_SYNTHESIS: 2.78%
+      # Sum: 11.11%
+
+  # -------------------------------------------------------------------------
+  # RESOURCE (8.89%)
+  # -------------------------------------------------------------------------
+  RESOURCE:
+    inputs:
+      RESOURCE_SOLAR: 5
+      RESOURCE_WIND: 5
+      RESOURCE_BIOGAS: 5
+      RESOURCE_SYNTHESIS: 3
+      # Sum: 18
+    
+    weights:  # = importance / 18 × 8.89%
+      RESOURCE_SOLAR: 2.47%
+      RESOURCE_WIND: 2.47%
+      RESOURCE_BIOGAS: 2.47%
+      RESOURCE_SYNTHESIS: 1.48%
+      # Sum: 8.89%
+
+  # -------------------------------------------------------------------------
+  # OFFTAKE (11.11%)
+  # -------------------------------------------------------------------------
+  OFFTAKE:
+    inputs:
+      CONTRACTED_REVENUE: 5
+      MERCHANT_EXPOSURE: 4
+      OFFTAKER_CREDIT: 4
+      OFFTAKE_STORAGE: 5
+      OFFTAKE_COMMUNITY: 5
+      OFFTAKE_SYNTHESIS: 3
+      # Sum: 26
+    
+    weights:  # = importance / 26 × 11.11%
+      CONTRACTED_REVENUE: 2.14%
+      MERCHANT_EXPOSURE: 1.71%
+      OFFTAKER_CREDIT: 1.71%
+      OFFTAKE_STORAGE: 2.14%
+      OFFTAKE_COMMUNITY: 2.14%
+      OFFTAKE_SYNTHESIS: 1.28%
+      # Sum: 11.11%
+
+  # -------------------------------------------------------------------------
+  # CAPITAL (11.11%)
+  # -------------------------------------------------------------------------
+  CAPITAL:
+    inputs:
+      DEBT_FINANCING: 5
+      EQUITY: 5
+      TAX_CREDITS: 4
+      BANKABILITY: 4
+      LEGAL_EXPOSURE: 3
+      CAPITAL_SYNTHESIS: 3
+      # Sum: 24
+    
+    weights:  # = importance / 24 × 11.11%
+      DEBT_FINANCING: 2.31%
+      EQUITY: 2.31%
+      TAX_CREDITS: 1.85%
+      BANKABILITY: 1.85%
+      LEGAL_EXPOSURE: 1.39%
+      CAPITAL_SYNTHESIS: 1.39%
+      # Sum: 11.11%
+
+  # -------------------------------------------------------------------------
+  # CONSTRUCTION (8.89%)
+  # -------------------------------------------------------------------------
+  CONSTRUCTION:
+    inputs:
+      EPC_EXECUTION: 5
+      EQUIPMENT_SOLAR: 4
+      EQUIPMENT_WIND: 4
+      EQUIPMENT_STORAGE: 4
+      EQUIPMENT_BIOGAS: 4
+      CONSTRUCTION_SYNTHESIS: 3
+      # Sum: 24
+    
+    weights:  # = importance / 24 × 8.89%
+      EPC_EXECUTION: 1.85%
+      EQUIPMENT_SOLAR: 1.48%
+      EQUIPMENT_WIND: 1.48%
+      EQUIPMENT_STORAGE: 1.48%
+      EQUIPMENT_BIOGAS: 1.48%
+      CONSTRUCTION_SYNTHESIS: 1.11%
+      # Sum: 8.89%
+
+  # -------------------------------------------------------------------------
+  # INTERCONNECTION (11.11%)
+  # -------------------------------------------------------------------------
+  INTERCONNECTION:
+    inputs:
+      GRID_CONNECTION: 5
+      GRID_COMPLIANCE: 3
+      PIPELINE_INJECTION: 5
+      COLOCATION_INTEGRATION: 4
+      INTERCONNECTION_SYNTHESIS: 3
+      # Sum: 20
+    
+    weights:  # = importance / 20 × 11.11%
+      GRID_CONNECTION: 2.78%
+      GRID_COMPLIANCE: 1.67%
+      PIPELINE_INJECTION: 2.78%
+      COLOCATION_INTEGRATION: 2.22%
+      INTERCONNECTION_SYNTHESIS: 1.67%
+      # Sum: 11.11%
+
+  # -------------------------------------------------------------------------
+  # OPERATIONS (6.67%)
+  # -------------------------------------------------------------------------
+  OPERATIONS:
+    inputs:
+      OPERATIONS_CONTRACTS: 4
+      LIFECYCLE_PLANNING: 4
+      OPERATIONS_SYNTHESIS: 3
+      # Sum: 11
+    
+    weights:  # = importance / 11 × 6.67%
+      OPERATIONS_CONTRACTS: 2.42%
+      LIFECYCLE_PLANNING: 2.42%
+      OPERATIONS_SYNTHESIS: 1.82%
+      # Sum: 6.67%
+
+  # -------------------------------------------------------------------------
+  # INSURANCE (6.67%)
+  # -------------------------------------------------------------------------
+  INSURANCE:
+    inputs:
+      INSURANCE: 5
+      INSURANCE_SYNTHESIS: 3
+      # Sum: 8
+    
+    weights:  # = importance / 8 × 6.67%
+      INSURANCE: 4.17%
+      INSURANCE_SYNTHESIS: 2.50%
+      # Sum: 6.67%
+
+  # -------------------------------------------------------------------------
+  # SPONSOR (6.67%)
+  # -------------------------------------------------------------------------
+  SPONSOR:
+    inputs:
+      DEVELOPER_CAPABILITY: 5
+      COMMUNITY_RELATIONS: 3
+      SPONSOR_SYNTHESIS: 3
+      # Sum: 11
+    
+    weights:  # = importance / 11 × 6.67%
+      DEVELOPER_CAPABILITY: 3.03%
+      COMMUNITY_RELATIONS: 1.82%
+      SPONSOR_SYNTHESIS: 1.82%
+      # Sum: 6.67%
+
+  # -------------------------------------------------------------------------
+  # PROJECT (8.89%)
+  # -------------------------------------------------------------------------
+  PROJECT:
+    inputs:
+      PROJECT_SYNTHESIS: 5
+      # Sum: 5
+    
+    weights:  # = importance / 5 × 8.89%
+      PROJECT_SYNTHESIS: 8.89%
+      # Sum: 8.89%
+
+# =============================================================================
+# LAYER 3: QUESTIONS
+# Equal weight within component: question_weight = component_weight / question_count
+# =============================================================================
+
+question_layer:
+  counts:  # From questions_v8b.py
+    # SITE (28 questions)
+    LAND_CONTROL: 6
+    SITE_CHARACTERISTICS: 6
+    CONTAMINATION: 4
+    PROTECTED_RESOURCES: 6
+    SITE_MITIGATION: 4
+    SITE_SYNTHESIS: 2
+    
+    # PERMITTING (13 questions)
+    LOCAL_APPROVALS: 6
+    MAJOR_REVIEWS: 5
+    PERMITTING_SYNTHESIS: 2
+    
+    # RESOURCE (25 questions)
+    RESOURCE_SOLAR: 7
+    RESOURCE_WIND: 9
+    RESOURCE_BIOGAS: 7
+    RESOURCE_SYNTHESIS: 2
+    
+    # OFFTAKE (30 questions)
+    CONTRACTED_REVENUE: 8
+    MERCHANT_EXPOSURE: 5
+    OFFTAKER_CREDIT: 4
+    OFFTAKE_STORAGE: 6
+    OFFTAKE_COMMUNITY: 5
+    OFFTAKE_SYNTHESIS: 2
+    
+    # CAPITAL (39 questions)
+    DEBT_FINANCING: 9
+    EQUITY: 8
+    TAX_CREDITS: 6
+    BANKABILITY: 7
+    LEGAL_EXPOSURE: 6
+    CAPITAL_SYNTHESIS: 3
+    
+    # CONSTRUCTION (47 questions)
+    EPC_EXECUTION: 9
+    EQUIPMENT_SOLAR: 9
+    EQUIPMENT_WIND: 11
+    EQUIPMENT_STORAGE: 9
+    EQUIPMENT_BIOGAS: 7
+    CONSTRUCTION_SYNTHESIS: 2
+    
+    # INTERCONNECTION (27 questions)
+    GRID_CONNECTION: 9
+    GRID_COMPLIANCE: 5
+    PIPELINE_INJECTION: 6
+    COLOCATION_INTEGRATION: 5
+    INTERCONNECTION_SYNTHESIS: 2
+    
+    # OPERATIONS (16 questions)
+    OPERATIONS_CONTRACTS: 7
+    LIFECYCLE_PLANNING: 7
+    OPERATIONS_SYNTHESIS: 2
+    
+    # INSURANCE (10 questions)
+    INSURANCE: 8
+    INSURANCE_SYNTHESIS: 2
+    
+    # SPONSOR (13 questions)
+    DEVELOPER_CAPABILITY: 6
+    COMMUNITY_RELATIONS: 5
+    SPONSOR_SYNTHESIS: 2
+    
+    # PROJECT (4 questions)
+    PROJECT_SYNTHESIS: 4
+    
+    # Total: 252 questions
+
+  # Derived: question_weight = component_weight / question_count
+  question_weights:
+    # SITE
+    LAND_CONTROL: 0.353%       # 2.12% / 6
+    SITE_CHARACTERISTICS: 0.282%  # 1.69% / 6
+    CONTAMINATION: 0.318%      # 1.27% / 4
+    PROTECTED_RESOURCES: 0.282%   # 1.69% / 6
+    SITE_MITIGATION: 0.213%    # 0.85% / 4
+    SITE_SYNTHESIS: 0.635%     # 1.27% / 2
+    
+    # PERMITTING
+    LOCAL_APPROVALS: 0.772%    # 4.63% / 6
+    MAJOR_REVIEWS: 0.740%      # 3.70% / 5
+    PERMITTING_SYNTHESIS: 1.390%  # 2.78% / 2
+    
+    # RESOURCE
+    RESOURCE_SOLAR: 0.353%     # 2.47% / 7
+    RESOURCE_WIND: 0.274%      # 2.47% / 9
+    RESOURCE_BIOGAS: 0.353%    # 2.47% / 7
+    RESOURCE_SYNTHESIS: 0.740% # 1.48% / 2
+    
+    # OFFTAKE
+    CONTRACTED_REVENUE: 0.268% # 2.14% / 8
+    MERCHANT_EXPOSURE: 0.342%  # 1.71% / 5
+    OFFTAKER_CREDIT: 0.428%    # 1.71% / 4
+    OFFTAKE_STORAGE: 0.357%    # 2.14% / 6
+    OFFTAKE_COMMUNITY: 0.428%  # 2.14% / 5
+    OFFTAKE_SYNTHESIS: 0.640%  # 1.28% / 2
+    
+    # CAPITAL
+    DEBT_FINANCING: 0.257%     # 2.31% / 9
+    EQUITY: 0.289%             # 2.31% / 8
+    TAX_CREDITS: 0.308%        # 1.85% / 6
+    BANKABILITY: 0.264%        # 1.85% / 7
+    LEGAL_EXPOSURE: 0.232%     # 1.39% / 6
+    CAPITAL_SYNTHESIS: 0.463%  # 1.39% / 3
+    
+    # CONSTRUCTION
+    EPC_EXECUTION: 0.206%      # 1.85% / 9
+    EQUIPMENT_SOLAR: 0.164%    # 1.48% / 9
+    EQUIPMENT_WIND: 0.135%     # 1.48% / 11
+    EQUIPMENT_STORAGE: 0.164%  # 1.48% / 9
+    EQUIPMENT_BIOGAS: 0.211%   # 1.48% / 7
+    CONSTRUCTION_SYNTHESIS: 0.555%  # 1.11% / 2
+    
+    # INTERCONNECTION
+    GRID_CONNECTION: 0.309%    # 2.78% / 9
+    GRID_COMPLIANCE: 0.334%    # 1.67% / 5
+    PIPELINE_INJECTION: 0.463% # 2.78% / 6
+    COLOCATION_INTEGRATION: 0.444%  # 2.22% / 5
+    INTERCONNECTION_SYNTHESIS: 0.835%  # 1.67% / 2
+    
+    # OPERATIONS
+    OPERATIONS_CONTRACTS: 0.346%  # 2.42% / 7
+    LIFECYCLE_PLANNING: 0.346%   # 2.42% / 7
+    OPERATIONS_SYNTHESIS: 0.910% # 1.82% / 2
+    
+    # INSURANCE
+    INSURANCE: 0.521%          # 4.17% / 8
+    INSURANCE_SYNTHESIS: 1.250%  # 2.50% / 2
+    
+    # SPONSOR
+    DEVELOPER_CAPABILITY: 0.505%  # 3.03% / 6
+    COMMUNITY_RELATIONS: 0.364%  # 1.82% / 5
+    SPONSOR_SYNTHESIS: 0.910%    # 1.82% / 2
+    
+    # PROJECT
+    PROJECT_SYNTHESIS: 2.223%  # 8.89% / 4
+
+# =============================================================================
+# MAGNITUDE ADJUSTMENT
+# Modifies effective weight for scoring (separate from structural weight)
+# =============================================================================
+
+magnitude:
+  blend_parameter:
+    M: 1.0  # M=1 allows magnitude to double effective weight
+  
+  formula: "effective_weight = structural_weight × (1 + magnitude_share × M)"
+  
+  component_classification:
+    magnitude_relevant:
+      revenue:  # $/year
+        - RESOURCE_SOLAR
+        - RESOURCE_WIND
+        - RESOURCE_BIOGAS
+        - CONTRACTED_REVENUE
+        - MERCHANT_EXPOSURE
+        - OFFTAKE_STORAGE
+        - OFFTAKE_COMMUNITY
+        - PIPELINE_INJECTION
+      
+      capital_in:  # $
+        - DEBT_FINANCING
+        - EQUITY
+        - TAX_CREDITS
+      
+      capital_cost:  # $
+        - SITE_CHARACTERISTICS
+        - CONTAMINATION
+        - SITE_MITIGATION
+        - EPC_EXECUTION
+        - EQUIPMENT_SOLAR
+        - EQUIPMENT_WIND
+        - EQUIPMENT_STORAGE
+        - EQUIPMENT_BIOGAS
+        - GRID_CONNECTION
+        - LEGAL_EXPOSURE
+      
+      operating_cost:  # $/year
+        - LAND_CONTROL
+        - GRID_COMPLIANCE
+        - OPERATIONS_CONTRACTS
+        - LIFECYCLE_PLANNING
+    
+    structural:  # No $ magnitude
+      - PROTECTED_RESOURCES
+      - LOCAL_APPROVALS
+      - MAJOR_REVIEWS
+      - OFFTAKER_CREDIT
+      - BANKABILITY
+      - COLOCATION_INTEGRATION
+      - INSURANCE
+      - DEVELOPER_CAPABILITY
+      - COMMUNITY_RELATIONS
+      - SITE_SYNTHESIS
+      - PERMITTING_SYNTHESIS
+      - RESOURCE_SYNTHESIS
+      - OFFTAKE_SYNTHESIS
+      - CAPITAL_SYNTHESIS
+      - CONSTRUCTION_SYNTHESIS
+      - INTERCONNECTION_SYNTHESIS
+      - OPERATIONS_SYNTHESIS
+      - INSURANCE_SYNTHESIS
+      - SPONSOR_SYNTHESIS
+      - PROJECT_SYNTHESIS
+
+# =============================================================================
+# INSTANCE HANDLING
+# A component type can have 0, 1, or N instances per project
+# =============================================================================
+
+instances:
+  discovery: "Handled by discovery code—identifies applicable instances per project"
+  
+  aggregation:
+    zero_instances: "Component excluded from score calculation"
+    one_instance: "Standard case"
+    multiple_instances:
+      magnitude_relevant: "Score = Σ(instance_score × magnitude) / Σ(magnitude)"
+      structural: "Score = Σ(instance_score) / N"
+
+# =============================================================================
+# SCORE CALCULATION
+# =============================================================================
+
+calculation:
+  question: "1 if passed, 0 if failed"
+  
+  instance: "Σ(question_scores) / question_count × 100%"
+  
+  component:
+    single_instance: "= instance_score"
+    multiple_instances: "Aggregated per instance handling rules"
+  
+  topic: "Σ(component_score × effective_weight) / Σ(effective_weight) within topic"
+  
+  overall: "Σ(component_score × effective_weight) / Σ(effective_weight) across applicable components"
+
+# =============================================================================
+# ILLUSTRATIVE SCENARIOS
+# Shows how weights redistribute based on actual component instances
+# =============================================================================
+
+# The base weights above assume 1 instance of each component type.
+# In practice, projects have 0, 1, or N instances of each type.
+# Topic allocation stays fixed; component weights redistribute within topic.
+
+scenarios:
+
+  # ---------------------------------------------------------------------------
+  # SCENARIO A: Standalone Solar Project (1 PPA)
+  # ---------------------------------------------------------------------------
+  scenario_a:
+    description: "Utility-scale solar, single PPA, construction debt converting to term"
+    
+    # Instance counts by component type
+    instances:
+      # RESOURCE (only solar applies)
+      RESOURCE_SOLAR: 1
+      RESOURCE_WIND: 0
+      RESOURCE_BIOGAS: 0
+      RESOURCE_SYNTHESIS: 1
+      
+      # OFFTAKE (single PPA, no storage/community)
+      CONTRACTED_REVENUE: 1
+      MERCHANT_EXPOSURE: 1
+      OFFTAKER_CREDIT: 1
+      OFFTAKE_STORAGE: 0
+      OFFTAKE_COMMUNITY: 0
+      OFFTAKE_SYNTHESIS: 1
+      
+      # CONSTRUCTION (solar equipment only)
+      EPC_EXECUTION: 1
+      EQUIPMENT_SOLAR: 1
+      EQUIPMENT_WIND: 0
+      EQUIPMENT_STORAGE: 0
+      EQUIPMENT_BIOGAS: 0
+      CONSTRUCTION_SYNTHESIS: 1
+      
+      # INTERCONNECTION (no pipeline, no hybrid)
+      GRID_CONNECTION: 1
+      GRID_COMPLIANCE: 1
+      PIPELINE_INJECTION: 0
+      COLOCATION_INTEGRATION: 0
+      INTERCONNECTION_SYNTHESIS: 1
+    
+    # Recalculated weights within each affected topic
+    recalculated_weights:
+      
+      RESOURCE:  # 8.89% total, only 2 components apply
+        # Inputs: RESOURCE_SOLAR=5, RESOURCE_SYNTHESIS=3, Sum=8
+        RESOURCE_SOLAR: 5.56%      # 5/8 × 8.89%
+        RESOURCE_SYNTHESIS: 3.33%  # 3/8 × 8.89%
+        # vs base: RESOURCE_SOLAR was 2.47% (now 5.56%)
+      
+      OFFTAKE:  # 11.11% total, 4 components apply
+        # Inputs: CONTRACTED_REVENUE=5, MERCHANT=4, CREDIT=4, SYNTH=3, Sum=16
+        CONTRACTED_REVENUE: 3.47%  # 5/16 × 11.11%
+        MERCHANT_EXPOSURE: 2.78%   # 4/16 × 11.11%
+        OFFTAKER_CREDIT: 2.78%     # 4/16 × 11.11%
+        OFFTAKE_SYNTHESIS: 2.08%   # 3/16 × 11.11%
+        # vs base: CONTRACTED_REVENUE was 2.14% (now 3.47%)
+      
+      CONSTRUCTION:  # 8.89% total, 3 components apply
+        # Inputs: EPC=5, SOLAR=4, SYNTH=3, Sum=12
+        EPC_EXECUTION: 3.70%       # 5/12 × 8.89%
+        EQUIPMENT_SOLAR: 2.96%     # 4/12 × 8.89%
+        CONSTRUCTION_SYNTHESIS: 2.22%  # 3/12 × 8.89%
+        # vs base: EPC_EXECUTION was 1.85% (now 3.70%)
+      
+      INTERCONNECTION:  # 11.11% total, 3 components apply
+        # Inputs: GRID_CONN=5, COMPLIANCE=3, SYNTH=3, Sum=11
+        GRID_CONNECTION: 5.05%     # 5/11 × 11.11%
+        GRID_COMPLIANCE: 3.03%     # 3/11 × 11.11%
+        INTERCONNECTION_SYNTHESIS: 3.03%  # 3/11 × 11.11%
+        # vs base: GRID_CONNECTION was 2.78% (now 5.05%)
+
+  # ---------------------------------------------------------------------------
+  # SCENARIO B: Solar + Storage Hybrid (2 PPAs)
+  # ---------------------------------------------------------------------------
+  scenario_b:
+    description: "Solar+storage hybrid, two PPAs, tax equity"
+    
+    instances:
+      # RESOURCE
+      RESOURCE_SOLAR: 1
+      RESOURCE_WIND: 0
+      RESOURCE_BIOGAS: 0
+      RESOURCE_SYNTHESIS: 1
+      
+      # OFFTAKE (2 PPAs, storage offtake)
+      CONTRACTED_REVENUE: 2        # Two separate PPAs
+      MERCHANT_EXPOSURE: 1
+      OFFTAKER_CREDIT: 2           # Credit for each offtaker
+      OFFTAKE_STORAGE: 1
+      OFFTAKE_COMMUNITY: 0
+      OFFTAKE_SYNTHESIS: 1
+      
+      # CAPITAL (standard)
+      DEBT_FINANCING: 1
+      EQUITY: 1
+      TAX_CREDITS: 1
+      BANKABILITY: 1
+      LEGAL_EXPOSURE: 1
+      CAPITAL_SYNTHESIS: 1
+      
+      # CONSTRUCTION (solar + storage)
+      EPC_EXECUTION: 1
+      EQUIPMENT_SOLAR: 1
+      EQUIPMENT_WIND: 0
+      EQUIPMENT_STORAGE: 1
+      EQUIPMENT_BIOGAS: 0
+      CONSTRUCTION_SYNTHESIS: 1
+      
+      # INTERCONNECTION (hybrid applies)
+      GRID_CONNECTION: 1
+      GRID_COMPLIANCE: 1
+      PIPELINE_INJECTION: 0
+      COLOCATION_INTEGRATION: 1
+      INTERCONNECTION_SYNTHESIS: 1
+    
+    recalculated_weights:
+      
+      OFFTAKE:  # 11.11% total, now with multiple instances
+        # Inputs: CONTRACTED_REVENUE=5×2=10, MERCHANT=4, CREDIT=4×2=8, STORAGE=5, SYNTH=3
+        # Sum of importance = 10+4+8+5+3 = 30
+        CONTRACTED_REVENUE: 3.70%  # 10/30 × 11.11% (split across 2 instances)
+        MERCHANT_EXPOSURE: 1.48%   # 4/30 × 11.11%
+        OFFTAKER_CREDIT: 2.96%     # 8/30 × 11.11% (split across 2 instances)
+        OFFTAKE_STORAGE: 1.85%     # 5/30 × 11.11%
+        OFFTAKE_SYNTHESIS: 1.11%   # 3/30 × 11.11%
+        # Per-instance: CONTRACTED_REVENUE instance = 1.85% each
+      
+      CONSTRUCTION:  # 8.89% total, 4 components
+        # Inputs: EPC=5, SOLAR=4, STORAGE=4, SYNTH=3, Sum=16
+        EPC_EXECUTION: 2.78%       # 5/16 × 8.89%
+        EQUIPMENT_SOLAR: 2.22%     # 4/16 × 8.89%
+        EQUIPMENT_STORAGE: 2.22%   # 4/16 × 8.89%
+        CONSTRUCTION_SYNTHESIS: 1.67%  # 3/16 × 8.89%
+      
+      INTERCONNECTION:  # 11.11% total, 4 components
+        # Inputs: GRID_CONN=5, COMPLIANCE=3, COLOCATION=4, SYNTH=3, Sum=15
+        GRID_CONNECTION: 3.70%     # 5/15 × 11.11%
+        GRID_COMPLIANCE: 2.22%     # 3/15 × 11.11%
+        COLOCATION_INTEGRATION: 2.96%  # 4/15 × 11.11%
+        INTERCONNECTION_SYNTHESIS: 2.22%  # 3/15 × 11.11%
+
+  # ---------------------------------------------------------------------------
+  # SCENARIO C: Wind Project with Complex Capital Stack
+  # ---------------------------------------------------------------------------
+  scenario_c:
+    description: "Onshore wind, 3 debt tranches, tax equity, merchant tail"
+    
+    instances:
+      # RESOURCE
+      RESOURCE_SOLAR: 0
+      RESOURCE_WIND: 1
+      RESOURCE_BIOGAS: 0
+      RESOURCE_SYNTHESIS: 1
+      
+      # CAPITAL (complex stack)
+      DEBT_FINANCING: 3            # Construction + Term A + Term B
+      EQUITY: 1
+      TAX_CREDITS: 1
+      BANKABILITY: 3               # One per debt relationship
+      LEGAL_EXPOSURE: 1
+      CAPITAL_SYNTHESIS: 1
+      
+      # CONSTRUCTION
+      EPC_EXECUTION: 1
+      EQUIPMENT_SOLAR: 0
+      EQUIPMENT_WIND: 1
+      EQUIPMENT_STORAGE: 0
+      EQUIPMENT_BIOGAS: 0
+      CONSTRUCTION_SYNTHESIS: 1
+    
+    recalculated_weights:
+      
+      RESOURCE:  # 8.89% total, wind only
+        # Inputs: RESOURCE_WIND=5, SYNTH=3, Sum=8
+        RESOURCE_WIND: 5.56%       # 5/8 × 8.89%
+        RESOURCE_SYNTHESIS: 3.33%  # 3/8 × 8.89%
+      
+      CAPITAL:  # 11.11% total, with N>1 instances
+        # Inputs: DEBT=5×3=15, EQUITY=5, TAX=4, BANKABILITY=4×3=12, LEGAL=3, SYNTH=3
+        # Sum = 15+5+4+12+3+3 = 42
+        DEBT_FINANCING: 3.97%      # 15/42 × 11.11% (split across 3 instances)
+        EQUITY: 1.32%              # 5/42 × 11.11%
+        TAX_CREDITS: 1.06%         # 4/42 × 11.11%
+        BANKABILITY: 3.17%         # 12/42 × 11.11% (split across 3 instances)
+        LEGAL_EXPOSURE: 0.79%      # 3/42 × 11.11%
+        CAPITAL_SYNTHESIS: 0.79%   # 3/42 × 11.11%
+        # Per-instance: DEBT_FINANCING instance = 1.32% each
+      
+      CONSTRUCTION:  # 8.89% total, wind only
+        # Inputs: EPC=5, WIND=4, SYNTH=3, Sum=12
+        EPC_EXECUTION: 3.70%       # 5/12 × 8.89%
+        EQUIPMENT_WIND: 2.96%      # 4/12 × 8.89%
+        CONSTRUCTION_SYNTHESIS: 2.22%  # 3/12 × 8.89%
+
+# =============================================================================
+# INSTANCE WEIGHTING FORMULA
+# =============================================================================
+
+instance_weighting:
+  principle: |
+    When a component type has N instances, its total importance contribution 
+    stays proportional to N (more instances = more complexity/risk to assess).
+    
+    Formula for component type weight:
+      type_importance_contribution = base_importance × instance_count
+      type_weight = (type_importance_contribution / topic_sum) × topic_allocation
+    
+    Each instance then gets:
+      instance_weight = type_weight / instance_count
+    
+    This means:
+    - Adding instances doesn't change total topic weight
+    - Each instance's weight decreases as you add more
+    - A single PPA has more weight than each of 3 PPAs
+    - But 3 PPAs together have more total weight than 1 PPA
+
+  example:
+    scenario: "OFFTAKE topic (11.11%), comparing 1 PPA vs 3 PPAs"
+    
+    one_ppa:
+      importance_sum: "5+4+4+3 = 16"  # CONTRACTED(5)+MERCHANT(4)+CREDIT(4)+SYNTH(3)
+      contracted_revenue_weight: "5/16 × 11.11% = 3.47%"
+      per_instance: "3.47%"
+    
+    three_ppas:
+      importance_sum: "15+4+4+3 = 26"  # CONTRACTED(5×3)+MERCHANT(4)+CREDIT(4)+SYNTH(3)
+      contracted_revenue_weight: "15/26 × 11.11% = 6.41%"
+      per_instance: "6.41% / 3 = 2.14%"
+    
+    interpretation: |
+      - Each of 3 PPAs gets less weight (2.14%) than a single PPA (3.47%)
+      - But total CONTRACTED_REVENUE weight increased (6.41% vs 3.47%)
+      - This reflects: more PPAs = more work to assess, but each is less make-or-break
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  layers:
+    project: 100%
+    topics: 11
+    component_types: 46
+    questions: 252
+  
+  key_insight: |
+    Base weights assume 1 instance of each component type.
+    Actual weights depend on instance discovery:
+    - 0 instances: component excluded, weight redistributed to siblings
+    - 1 instance: gets full component type weight
+    - N instances: type weight scales with N, then divided among instances
+  
+  topic_weights_fixed:
+    note: "Topic weights are fixed by importance rating, not affected by component counts"
+    OFFTAKE: 11.11%
+    CAPITAL: 11.11%
+    PERMITTING: 11.11%
+    INTERCONNECTION: 11.11%
+    SITE: 8.89%
+    RESOURCE: 8.89%
+    CONSTRUCTION: 8.89%
+    PROJECT: 8.89%
+    OPERATIONS: 6.67%
+    INSURANCE: 6.67%
+    SPONSOR: 6.67%
+

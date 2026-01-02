@@ -1,0 +1,202 @@
+# Scoring Criteria v2
+# Top-down weight derivation with self-similar layers
+
+principles:
+  - "Topic weights are the primary user input"
+  - "Each layer normalizes within its parent"
+  - "Magnitude adjusts effective weight, not structural weight"
+  - "Components can have 0, 1, or N instances"
+
+# =============================================================================
+# LAYER MODEL
+# =============================================================================
+
+layers:
+  project:
+    allocation: 100%
+    description: "Root level; all weights ultimately sum to this"
+
+  topic:
+    parent: "project"
+    input: "topic_importance (1-5 scale)"
+    normalization: "topic_weight = (topic_importance / Σ(topic_importance)) × project_allocation"
+    output: "topic_weight (all topics sum to project allocation)"
+
+  component:
+    parent: "topic"
+    input: "component_importance (1-5 scale) × instance_count"
+    normalization: "type_weight = (importance × instances / Σ(importance × instances in topic)) × topic_weight"
+    per_instance: "instance_weight = type_weight / instance_count"
+    output: "all instance weights in topic sum to topic_weight"
+
+  question:
+    parent: "component"
+    input: "1 (equal weight per question)"
+    normalization: "question_weight = component_weight / question_count"
+    output: "question_weight (questions in component sum to component_weight)"
+
+  # Pattern at every layer:
+  # weight = (my_importance / Σ(sibling_importance)) × parent_allocation
+
+# =============================================================================
+# IMPORTANCE SCALES
+# =============================================================================
+
+scales:
+  topic_importance:
+    5: "Critical - project viability depends on this"
+    4: "Essential - must be resolved for financing"
+    3: "Important - required but with flexibility"
+    2: "Secondary - affects quality not viability"
+    1: "Minor - nice to have"
+
+  component_importance:
+    5: "Dominant - primary driver of topic risk"
+    4: "Major - significant contributor"
+    3: "Moderate - meaningful but not dominant"
+    2: "Supporting - contributes but less critical"
+    1: "Minor - small contribution"
+
+# =============================================================================
+# MAGNITUDE ADJUSTMENT
+# =============================================================================
+
+magnitude:
+  description: "Verified $ values redistribute weight within comparable groups"
+  
+  scope: "Within-topic only; topic weight stays fixed"
+  
+  categories:
+    - category: "revenue"
+      unit: "$/year"
+    - category: "capital_in"
+      unit: "$"
+    - category: "capital_cost"
+      unit: "$"
+    - category: "operating_cost"
+      unit: "$/year"
+  
+  structural:
+    description: "Pass/fail components with no $ magnitude"
+    behavior: "Keep structural weight unchanged; not in any magnitude group"
+
+  redistribution:
+    scope: "Within magnitude group (same unit) within topic"
+    
+    formulas:
+      structural_share: "structural_weight / group_structural_sum"
+      magnitude_share: "instance_magnitude / group_magnitude_sum"
+      blended_share: "(1-M) × structural_share + M × magnitude_share"
+      effective_weight: "blended_share × group_structural_sum"
+    
+    M: 1.0
+    effect:
+      M_0: "Pure structural (magnitude ignored)"
+      M_1: "Pure magnitude-based (within structural pool)"
+      M_0.5: "Equal blend of structural and magnitude"
+    
+    invariants:
+      - "Topic weight stays fixed"
+      - "Magnitude group sum stays fixed"
+      - "Only redistribution, no boost"
+
+# =============================================================================
+# INSTANCE HANDLING
+# =============================================================================
+
+instances:
+  description: "A component type can have 0, 1, or N instances per project"
+  
+  discovery: "Identification of instances is handled by discovery code"
+  
+  # -------------------------------------------------------------------------
+  # Instance Weighting
+  # -------------------------------------------------------------------------
+  # Topic weights are FIXED by importance rating.
+  # Component weights REDISTRIBUTE within topic based on applicable instances.
+  
+  weighting:
+    principle: "More instances = more complexity to assess"
+    
+    formulas:
+      type_contribution: "base_importance × instance_count"
+      topic_sum: "Σ(type_contribution) for all applicable component types in topic"
+      type_weight: "(type_contribution / topic_sum) × topic_weight"
+      instance_weight: "type_weight / instance_count"
+    
+    behavior:
+      zero_instances: "Component excluded; weight redistributed to siblings"
+      one_instance: "Gets full component type weight"
+      n_instances: "Type weight scales with N, then divided among instances"
+    
+    invariant: "Topic weight stays fixed regardless of instance counts"
+
+  # -------------------------------------------------------------------------
+  # Instance Score Aggregation
+  # -------------------------------------------------------------------------
+  aggregation:
+    when: "Multiple instances of same component type"
+    magnitude_relevant: "type_score = Σ(instance_score × magnitude) / Σ(magnitude)"
+    structural: "type_score = Σ(instance_score) / N"
+
+# =============================================================================
+# SCORE CALCULATION
+# =============================================================================
+
+calculation:
+  question_score: "1 if passed, 0 if failed"
+  
+  component_score: "Σ(question_score) / question_count × 100%"
+  
+  topic_score: "Σ(component_score × effective_weight) / Σ(effective_weight) within topic"
+  
+  overall_score: "Σ(component_score × effective_weight) / Σ(effective_weight) across applicable components"
+
+# =============================================================================
+# EXAMPLES
+# =============================================================================
+
+example_single_instance:
+  scenario: "1 instance of each component type"
+  
+  topic_layer:
+    CAPITAL: "importance 5 → weight 25%"
+    # etc., all sum to 100%
+
+  component_layer:
+    # Within CAPITAL (25% total), 1 instance each:
+    # Sum = 5×1 + 4×1 + 2×1 = 11
+    DEBT_FINANCING: "5×1/11 × 25% = 11.4%"
+    EQUITY: "4×1/11 × 25% = 9.1%"
+    TAX_CREDITS: "2×1/11 × 25% = 4.5%"
+    # Components sum to 25%
+
+  question_layer:
+    # Within DEBT_FINANCING (11.4% total, 8 questions):
+    each_question: "11.4% / 8 = 1.4% of project"
+
+example_multiple_instances:
+  scenario: "Project with 2 debt tranches"
+  
+  component_layer:
+    # Within CAPITAL (25% total), DEBT has 2 instances:
+    # Sum = 5×2 + 4×1 + 2×1 = 16
+    DEBT_FINANCING_total: "10/16 × 25% = 15.6%"
+    DEBT_FINANCING_per_instance: "15.6% / 2 = 7.8% each"
+    EQUITY: "4/16 × 25% = 6.25%"
+    TAX_CREDITS: "2/16 × 25% = 3.1%"
+    # Still sums to 25%
+  
+  interpretation: |
+    - Each debt tranche gets less weight (7.8%) than single tranche would (11.4%)
+    - But total DEBT weight increased (15.6% vs 11.4%)
+    - More instances = more to assess, each less individually critical
+
+example_magnitude_adjustment:
+  scenario: "After structural weights, apply magnitude"
+  
+  # If DEBT_FINANCING instance has $80M of $100M total capital_in:
+  structural_weight: "7.8%"
+  magnitude_share: "80%"
+  effective_weight: "7.8% × (1 + 0.8 × 1.0) = 14.0%"
+

@@ -1,0 +1,282 @@
+# Scoring List v8f
+# Implements scoring_criteria_v4.yaml
+# Rule-based expectations, no magnitude
+
+# =============================================================================
+# PROJECT ALLOCATION
+# =============================================================================
+
+project:
+  allocation: 100%
+
+# =============================================================================
+# TOPIC ALLOCATIONS
+# All topics required for every project
+# =============================================================================
+
+topics:
+  SITE: { importance: 4, weight: 8.89% }
+  PERMITTING: { importance: 5, weight: 11.11% }
+  RESOURCE: { importance: 4, weight: 8.89% }
+  OFFTAKE: { importance: 5, weight: 11.11% }
+  CAPITAL: { importance: 5, weight: 11.11% }
+  CONSTRUCTION: { importance: 4, weight: 8.89% }
+  INTERCONNECTION: { importance: 5, weight: 11.11% }
+  OPERATIONS: { importance: 3, weight: 6.67% }
+  INSURANCE: { importance: 3, weight: 6.67% }
+  SPONSOR: { importance: 3, weight: 6.67% }
+  PROJECT: { importance: 4, weight: 8.89% }
+
+# =============================================================================
+# COMPONENT IMPORTANCE RATINGS
+# =============================================================================
+
+components:
+  # SITE
+  LAND_CONTROL: 5
+  SITE_CHARACTERISTICS: 4
+  CONTAMINATION: 3
+  PROTECTED_RESOURCES: 4
+  SITE_MITIGATION: 2
+  SITE_SYNTHESIS: 3
+
+  # PERMITTING
+  LOCAL_APPROVALS: 5
+  MAJOR_REVIEWS: 4
+  PERMITTING_SYNTHESIS: 3
+
+  # RESOURCE
+  RESOURCE_SOLAR: 5
+  RESOURCE_WIND: 5
+  RESOURCE_BIOGAS: 5
+  RESOURCE_SYNTHESIS: 3
+
+  # OFFTAKE
+  CONTRACTED_REVENUE: 5
+  MERCHANT_EXPOSURE: 4
+  OFFTAKER_CREDIT: 4
+  OFFTAKE_STORAGE: 5
+  OFFTAKE_COMMUNITY: 5
+  OFFTAKE_SYNTHESIS: 3
+
+  # CAPITAL
+  DEBT_FINANCING: 5
+  EQUITY: 5
+  TAX_CREDITS: 4
+  BANKABILITY: 4
+  LEGAL_EXPOSURE: 3
+  CAPITAL_SYNTHESIS: 3
+
+  # CONSTRUCTION
+  EPC_EXECUTION: 5
+  EQUIPMENT_SOLAR: 4
+  EQUIPMENT_WIND: 4
+  EQUIPMENT_STORAGE: 4
+  EQUIPMENT_BIOGAS: 4
+  CONSTRUCTION_SYNTHESIS: 3
+
+  # INTERCONNECTION
+  GRID_CONNECTION: 5
+  GRID_COMPLIANCE: 3
+  PIPELINE_INJECTION: 5
+  COLOCATION_INTEGRATION: 4
+  INTERCONNECTION_SYNTHESIS: 3
+
+  # OPERATIONS
+  OPERATIONS_CONTRACTS: 4
+  LIFECYCLE_PLANNING: 4
+  OPERATIONS_SYNTHESIS: 3
+
+  # INSURANCE
+  INSURANCE: 5
+  INSURANCE_SYNTHESIS: 3
+
+  # SPONSOR
+  DEVELOPER_CAPABILITY: 5
+  COMMUNITY_RELATIONS: 3
+  SPONSOR_SYNTHESIS: 3
+
+  # PROJECT
+  PROJECT_SYNTHESIS: 5
+
+# =============================================================================
+# EXPECTATION RULES
+# Determines which components are expected vs bonus
+# =============================================================================
+
+expectations:
+
+  # ---------------------------------------------------------------------------
+  # UNIVERSAL: Always expected for every project
+  # 0 instances = 0% (penalized)
+  # ---------------------------------------------------------------------------
+  universal:
+    # Every project needs site control and site assessment
+    - LAND_CONTROL
+    - SITE_CHARACTERISTICS
+    - SITE_SYNTHESIS
+    
+    # Every project needs permitting
+    - LOCAL_APPROVALS
+    - PERMITTING_SYNTHESIS
+    
+    # Every project needs offtake (some form)
+    - OFFTAKER_CREDIT
+    - OFFTAKE_SYNTHESIS
+    
+    # Every project needs capital
+    - BANKABILITY
+    - CAPITAL_SYNTHESIS
+    
+    # Every project needs construction execution
+    - EPC_EXECUTION
+    - CONSTRUCTION_SYNTHESIS
+    
+    # Every project needs grid connection (or equivalent)
+    - INTERCONNECTION_SYNTHESIS
+    
+    # Every project needs operations planning
+    - OPERATIONS_CONTRACTS
+    - LIFECYCLE_PLANNING
+    - OPERATIONS_SYNTHESIS
+    
+    # Every project needs insurance
+    - INSURANCE
+    - INSURANCE_SYNTHESIS
+    
+    # Every project has a sponsor
+    - DEVELOPER_CAPABILITY
+    - SPONSOR_SYNTHESIS
+    
+    # Project-level synthesis
+    - PROJECT_SYNTHESIS
+
+  # ---------------------------------------------------------------------------
+  # CATEGORY CHOICE: At least one from category expected
+  # If category total = 0 → penalty on the category's allocated weight
+  # ---------------------------------------------------------------------------
+  category_choice:
+    
+    # Every project needs SOME resource assessment
+    resource_type:
+      description: "At least one resource assessment required"
+      components: [RESOURCE_SOLAR, RESOURCE_WIND, RESOURCE_BIOGAS]
+      synthesis: RESOURCE_SYNTHESIS
+    
+    # Every project needs SOME contracted revenue mechanism
+    revenue_type:
+      description: "At least one revenue source required"
+      components: [CONTRACTED_REVENUE, MERCHANT_EXPOSURE]
+    
+    # Every project needs SOME capital source
+    capital_sources:
+      description: "At least one capital source required"
+      components: [DEBT_FINANCING, EQUITY, TAX_CREDITS]
+    
+    # Every project needs SOME equipment
+    equipment_type:
+      description: "At least one equipment type required"
+      components: [EQUIPMENT_SOLAR, EQUIPMENT_WIND, EQUIPMENT_STORAGE, EQUIPMENT_BIOGAS]
+    
+    # Every project needs SOME grid/pipeline connection
+    connection_type:
+      description: "At least one connection type required"
+      components: [GRID_CONNECTION, PIPELINE_INJECTION]
+
+  # ---------------------------------------------------------------------------
+  # BONUS: Adds value if present, no penalty if absent
+  # 0 instances = excluded from calculation
+  # ---------------------------------------------------------------------------
+  bonus:
+    # Environmental/site bonuses
+    - CONTAMINATION           # Not every site has contamination issues
+    - PROTECTED_RESOURCES     # Not every site has protected resources
+    - SITE_MITIGATION         # Not every project needs mitigation
+    
+    # Permitting bonuses
+    - MAJOR_REVIEWS           # Not every project triggers NEPA/CEQA
+    
+    # Offtake bonuses (specialized models)
+    - OFFTAKE_STORAGE         # Only for storage projects
+    - OFFTAKE_COMMUNITY       # Only for community solar
+    
+    # Legal bonuses
+    - LEGAL_EXPOSURE          # Not every project has litigation risk
+    
+    # Interconnection bonuses
+    - GRID_COMPLIANCE         # Ongoing compliance beyond initial connection
+    - COLOCATION_INTEGRATION  # Only for hybrid projects
+
+    # Stakeholder bonuses
+    - COMMUNITY_RELATIONS     # Extra points for engagement
+
+# =============================================================================
+# EXAMPLE: HOW EXPECTATIONS WORK
+# =============================================================================
+
+example_solar_project:
+  description: "Utility-scale solar, 1 PPA, standard financing"
+  
+  discovered_instances:
+    # Universal - all present
+    LAND_CONTROL: 1
+    SITE_CHARACTERISTICS: 1
+    LOCAL_APPROVALS: 1
+    # ... etc
+    
+    # Category choice - solar-specific
+    RESOURCE_SOLAR: 1         # Satisfies resource_type
+    CONTRACTED_REVENUE: 1     # Satisfies revenue_type
+    DEBT_FINANCING: 1         # Satisfies capital_sources
+    EQUITY: 1                 # Also in capital_sources
+    EQUIPMENT_SOLAR: 1        # Satisfies equipment_type
+    GRID_CONNECTION: 1        # Satisfies connection_type
+    
+    # Bonus - some present
+    CONTAMINATION: 1          # Site had Phase I issues (bonus points)
+    COMMUNITY_RELATIONS: 0    # Not applicable (excluded, no penalty)
+    OFFTAKE_STORAGE: 0        # Not a storage project (excluded, no penalty)
+  
+  outcome:
+    universal_components: "All expected, all present → full credit"
+    category_choices: "All categories satisfied → full credit"
+    bonuses: "CONTAMINATION present → extra credit, others excluded"
+    achievable: "100% (minus any failed questions)"
+
+example_missing_resource:
+  description: "Project with no resource assessment"
+  
+  discovered_instances:
+    RESOURCE_SOLAR: 0
+    RESOURCE_WIND: 0
+    RESOURCE_BIOGAS: 0
+  
+  outcome:
+    category: "resource_type has 0 total → penalized"
+    effect: "RESOURCE topic scores 0% for resource assessment portion"
+    user_message: "Missing: At least one resource assessment required"
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  model: "Allocate-down with rule-based expectations"
+  
+  topics: 11
+  components: 46
+  
+  universal_components: 21
+  category_choice_groups: 5
+  bonus_components: 10
+  
+  magnitude: "Not used in scoring"
+  
+  user_benefit: |
+    Clear visibility into:
+    - What's expected and why (rule-based)
+    - What's missing and the penalty
+    - What's bonus (no penalty for absence)
+
+
+

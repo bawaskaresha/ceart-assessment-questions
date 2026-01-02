@@ -1,0 +1,60 @@
+# Scoring Criteria v4
+
+principles:
+  - "Allocate down: parent allocates to children at every level"
+  - "Self-similar: same pattern at project→topic→component→question"
+  - "Expected means expected: missing = penalized, not excluded"
+  - "User controls expectations: universal or category choice"
+
+# =============================================================================
+# ALLOCATION
+# =============================================================================
+
+allocation:
+  principle: "Weight flows from parent to children"
+  formula: "weight = importance / Σ(importance) × parent_allocation"
+  missing: "0% score, still in denominator"
+
+# =============================================================================
+# EXPECTATIONS
+# =============================================================================
+
+expectations:
+  universal:
+    principle: "Required for every project"
+    missing: "0% (penalized)"
+  
+  category_choice:
+    principle: "At least one from category required"
+    missing: "Category scores 0% if none present"
+  
+  guidance: "Every component should be either universal or in a category"
+
+# =============================================================================
+# SCALES
+# =============================================================================
+
+scales:
+  topic_importance:
+    5: "Critical"
+    4: "Essential"
+    3: "Important"
+    2: "Secondary"
+    1: "Minor"
+
+  component_importance:
+    5: "Dominant"
+    4: "Major"
+    3: "Moderate"
+    2: "Supporting"
+    1: "Minor"
+
+# =============================================================================
+# CALCULATION
+# =============================================================================
+
+calculation:
+  question: "1 if passed, 0 if failed"
+  component: "passed / total"
+  topic: "weighted average of components"
+  overall: "weighted average of topics"

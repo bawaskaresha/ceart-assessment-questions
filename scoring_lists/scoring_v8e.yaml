@@ -1,0 +1,252 @@
+# Scoring List v8e
+# Based on scoring_criteria_v3.yaml (simplified model)
+# For use with components_v8.md and questions_v8b.py
+
+# =============================================================================
+# PROJECT
+# =============================================================================
+
+project:
+  allocation: 100%
+
+# =============================================================================
+# TOPICS
+# =============================================================================
+
+topics:
+  SITE:
+    importance: 4
+    weight: 8.89%
+  PERMITTING:
+    importance: 5
+    weight: 11.11%
+  RESOURCE:
+    importance: 4
+    weight: 8.89%
+  OFFTAKE:
+    importance: 5
+    weight: 11.11%
+  CAPITAL:
+    importance: 5
+    weight: 11.11%
+  CONSTRUCTION:
+    importance: 4
+    weight: 8.89%
+  INTERCONNECTION:
+    importance: 5
+    weight: 11.11%
+  OPERATIONS:
+    importance: 3
+    weight: 6.67%
+  INSURANCE:
+    importance: 3
+    weight: 6.67%
+  SPONSOR:
+    importance: 3
+    weight: 6.67%
+  PROJECT:
+    importance: 4
+    weight: 8.89%
+
+# =============================================================================
+# COMPONENTS
+# Base weights shown. Actual weights depend on which components have instances.
+# =============================================================================
+
+components:
+
+  # SITE
+  LAND_CONTROL: { importance: 5, questions: 6 }
+  SITE_CHARACTERISTICS: { importance: 4, questions: 6 }
+  CONTAMINATION: { importance: 3, questions: 4 }
+  PROTECTED_RESOURCES: { importance: 4, questions: 6 }
+  SITE_MITIGATION: { importance: 2, questions: 4 }
+  SITE_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # PERMITTING
+  LOCAL_APPROVALS: { importance: 5, questions: 6 }
+  MAJOR_REVIEWS: { importance: 4, questions: 5 }
+  PERMITTING_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # RESOURCE
+  RESOURCE_SOLAR: { importance: 5, questions: 7 }
+  RESOURCE_WIND: { importance: 5, questions: 9 }
+  RESOURCE_BIOGAS: { importance: 5, questions: 7 }
+  RESOURCE_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # OFFTAKE
+  CONTRACTED_REVENUE: { importance: 5, questions: 8 }
+  MERCHANT_EXPOSURE: { importance: 4, questions: 5 }
+  OFFTAKER_CREDIT: { importance: 4, questions: 4 }
+  OFFTAKE_STORAGE: { importance: 5, questions: 6 }
+  OFFTAKE_COMMUNITY: { importance: 5, questions: 5 }
+  OFFTAKE_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # CAPITAL
+  DEBT_FINANCING: { importance: 5, questions: 9 }
+  EQUITY: { importance: 5, questions: 8 }
+  TAX_CREDITS: { importance: 4, questions: 6 }
+  BANKABILITY: { importance: 4, questions: 7 }
+  LEGAL_EXPOSURE: { importance: 3, questions: 6 }
+  CAPITAL_SYNTHESIS: { importance: 3, questions: 3 }
+
+  # CONSTRUCTION
+  EPC_EXECUTION: { importance: 5, questions: 9 }
+  EQUIPMENT_SOLAR: { importance: 4, questions: 9 }
+  EQUIPMENT_WIND: { importance: 4, questions: 11 }
+  EQUIPMENT_STORAGE: { importance: 4, questions: 9 }
+  EQUIPMENT_BIOGAS: { importance: 4, questions: 7 }
+  CONSTRUCTION_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # INTERCONNECTION
+  GRID_CONNECTION: { importance: 5, questions: 9 }
+  GRID_COMPLIANCE: { importance: 3, questions: 5 }
+  PIPELINE_INJECTION: { importance: 5, questions: 6 }
+  COLOCATION_INTEGRATION: { importance: 4, questions: 5 }
+  INTERCONNECTION_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # OPERATIONS
+  OPERATIONS_CONTRACTS: { importance: 4, questions: 7 }
+  LIFECYCLE_PLANNING: { importance: 4, questions: 7 }
+  OPERATIONS_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # INSURANCE
+  INSURANCE: { importance: 5, questions: 8 }
+  INSURANCE_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # SPONSOR
+  DEVELOPER_CAPABILITY: { importance: 5, questions: 6 }
+  COMMUNITY_RELATIONS: { importance: 3, questions: 5 }
+  SPONSOR_SYNTHESIS: { importance: 3, questions: 2 }
+
+  # PROJECT
+  PROJECT_SYNTHESIS: { importance: 5, questions: 4 }
+
+# =============================================================================
+# COMPONENT TO TOPIC MAPPING
+# =============================================================================
+
+component_topics:
+  SITE: [LAND_CONTROL, SITE_CHARACTERISTICS, CONTAMINATION, PROTECTED_RESOURCES, SITE_MITIGATION, SITE_SYNTHESIS]
+  PERMITTING: [LOCAL_APPROVALS, MAJOR_REVIEWS, PERMITTING_SYNTHESIS]
+  RESOURCE: [RESOURCE_SOLAR, RESOURCE_WIND, RESOURCE_BIOGAS, RESOURCE_SYNTHESIS]
+  OFFTAKE: [CONTRACTED_REVENUE, MERCHANT_EXPOSURE, OFFTAKER_CREDIT, OFFTAKE_STORAGE, OFFTAKE_COMMUNITY, OFFTAKE_SYNTHESIS]
+  CAPITAL: [DEBT_FINANCING, EQUITY, TAX_CREDITS, BANKABILITY, LEGAL_EXPOSURE, CAPITAL_SYNTHESIS]
+  CONSTRUCTION: [EPC_EXECUTION, EQUIPMENT_SOLAR, EQUIPMENT_WIND, EQUIPMENT_STORAGE, EQUIPMENT_BIOGAS, CONSTRUCTION_SYNTHESIS]
+  INTERCONNECTION: [GRID_CONNECTION, GRID_COMPLIANCE, PIPELINE_INJECTION, COLOCATION_INTEGRATION, INTERCONNECTION_SYNTHESIS]
+  OPERATIONS: [OPERATIONS_CONTRACTS, LIFECYCLE_PLANNING, OPERATIONS_SYNTHESIS]
+  INSURANCE: [INSURANCE, INSURANCE_SYNTHESIS]
+  SPONSOR: [DEVELOPER_CAPABILITY, COMMUNITY_RELATIONS, SPONSOR_SYNTHESIS]
+  PROJECT: [PROJECT_SYNTHESIS]
+
+# =============================================================================
+# MAGNITUDE (Optional Refinement)
+# Only applied to CAPITAL and OFFTAKE when verified $ data available
+# =============================================================================
+
+magnitude:
+  M: 1.0
+  
+  groups:
+    OFFTAKE:
+      unit: "$/year"
+      components: [CONTRACTED_REVENUE, MERCHANT_EXPOSURE]
+    
+    CAPITAL:
+      unit: "$"
+      components: [DEBT_FINANCING, EQUITY, TAX_CREDITS]
+
+# =============================================================================
+# EXAMPLE: SOLAR PROJECT
+# =============================================================================
+
+example_solar:
+  description: "Utility-scale solar with 1 PPA, standard capital stack"
+  
+  instances:
+    # Applicable (1 instance each unless noted)
+    LAND_CONTROL: 1
+    SITE_CHARACTERISTICS: 1
+    CONTAMINATION: 1
+    PROTECTED_RESOURCES: 1
+    SITE_MITIGATION: 1
+    SITE_SYNTHESIS: 1
+    LOCAL_APPROVALS: 1
+    MAJOR_REVIEWS: 1
+    PERMITTING_SYNTHESIS: 1
+    RESOURCE_SOLAR: 1       # Solar-specific
+    RESOURCE_SYNTHESIS: 1
+    CONTRACTED_REVENUE: 1
+    MERCHANT_EXPOSURE: 1
+    OFFTAKER_CREDIT: 1
+    OFFTAKE_SYNTHESIS: 1
+    DEBT_FINANCING: 1
+    EQUITY: 1
+    TAX_CREDITS: 1
+    BANKABILITY: 1
+    LEGAL_EXPOSURE: 1
+    CAPITAL_SYNTHESIS: 1
+    EPC_EXECUTION: 1
+    EQUIPMENT_SOLAR: 1      # Solar-specific
+    CONSTRUCTION_SYNTHESIS: 1
+    GRID_CONNECTION: 1
+    GRID_COMPLIANCE: 1
+    INTERCONNECTION_SYNTHESIS: 1
+    OPERATIONS_CONTRACTS: 1
+    LIFECYCLE_PLANNING: 1
+    OPERATIONS_SYNTHESIS: 1
+    INSURANCE: 1
+    INSURANCE_SYNTHESIS: 1
+    DEVELOPER_CAPABILITY: 1
+    COMMUNITY_RELATIONS: 1
+    SPONSOR_SYNTHESIS: 1
+    PROJECT_SYNTHESIS: 1
+    
+    # Not applicable (0 instances)
+    RESOURCE_WIND: 0
+    RESOURCE_BIOGAS: 0
+    OFFTAKE_STORAGE: 0
+    OFFTAKE_COMMUNITY: 0
+    EQUIPMENT_WIND: 0
+    EQUIPMENT_STORAGE: 0
+    EQUIPMENT_BIOGAS: 0
+    PIPELINE_INJECTION: 0
+    COLOCATION_INTEGRATION: 0
+  
+  # RESOURCE topic calculation (8.89% total)
+  resource_weights:
+    # Only RESOURCE_SOLAR (5) and RESOURCE_SYNTHESIS (3) apply
+    # Sum = 8
+    RESOURCE_SOLAR: "5/8 × 8.89% = 5.56%"
+    RESOURCE_SYNTHESIS: "3/8 × 8.89% = 3.33%"
+    # Wind and biogas excluded (0 instances)
+  
+  # CONSTRUCTION topic calculation (8.89% total)
+  construction_weights:
+    # Only EPC (5), EQUIPMENT_SOLAR (4), SYNTHESIS (3) apply
+    # Sum = 12
+    EPC_EXECUTION: "5/12 × 8.89% = 3.70%"
+    EQUIPMENT_SOLAR: "4/12 × 8.89% = 2.96%"
+    CONSTRUCTION_SYNTHESIS: "3/12 × 8.89% = 2.22%"
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  model: "Allocate-down with 0-instance exclusion"
+  
+  topics: 11
+  total_components: 46
+  total_questions: 252
+  
+  core_formula: |
+    contribution = importance × (instances > 0 ? 1 : 0)
+    weight = (contribution / Σ(contributions)) × parent_allocation
+  
+  magnitude_refinement: |
+    Optional. Applied to CAPITAL and OFFTAKE when verified $ data exists.
+    Redistributes within group by $ share.
+
+
+

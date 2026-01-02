@@ -1,0 +1,103 @@
+# Assessment Question Criteria
+
+inclusion_level:
+  criteria:
+    - id: 20
+      name: "Materiality"
+      criterion: "The risk being assessed is material to project success"
+      
+    - id: 21
+      name: "Documentation Reasonableness"
+      criterion: "A well-run project at the appropriate stage would reasonably have this documented"
+      test: "Would 8 out of 10 successfully financed projects have this documented?"
+      
+    - id: 22
+      name: "Marginal Value"
+      criterion: "This question adds detection value beyond existing questions"
+      test: "If we removed this question, would we miss important risks?"
+
+assessment_level:
+  criteria:
+    - id: 1
+      name: "Investor Strictness"
+      criterion: "Investors think it's strict enough"
+      
+    - id: 2
+      name: "Developer Fairness"
+      criterion: "Developers think it's not too strict"
+      note: "Match questions to what evidence is reasonably available at each stage"
+      
+    - id: 3
+      name: "Project Type Generalization"
+      criterion: "The question works across the project types it's routed to"
+      
+    - id: 4
+      name: "Concept Generalizability"
+      criterion: "The underlying concept would make sense outside our domain"
+      
+    - id: 5
+      name: "Garbage Detection"
+      criterion: "Missing information fails; documented non-applicability passes"
+      
+    - id: 6
+      name: "Binary Format"
+      criterion: "Questions are binary yes/no"
+      
+    - id: 7
+      name: "Answer Directionality"
+      criterion: "Yes = pass, No = fail"
+      
+    - id: 8
+      name: "Achievability"
+      criterion: "An excellent project could pass this question"
+      
+    - id: 9
+      name: "Human Answerability"
+      criterion: "A knowledgeable human could answer according to intent"
+      
+    - id: 10
+      name: "AI Answerability"
+      criterion: "A capable AI could answer according to intent"
+
+component_level:
+  criteria:
+    - id: 11
+      name: "Generic vs Specific Strictness"
+      criterion: "Generic components are stricter than specifically-identified ones"
+      
+    - id: 12
+      name: "Risk Coverage"
+      criterion: "Scope covers the most important project risks"
+      
+    - id: 13
+      name: "Question Density"
+      criterion: "Components have enough questions to avoid all-or-nothing scoring"
+      
+    - id: 14
+      name: "Progressive Levels"
+      criterion: "Important topics have progressive questions so projects gain points as they advance"
+      
+    - id: 15
+      name: "Equal Weighting Support"
+      criterion: "Important topics have multiple questions to support equal weighting"
+
+project_level:
+  criteria:
+    - id: 16
+      name: "No Redundancy"
+      criterion: "Questions don't duplicate coverage across components"
+      
+    - id: 17
+      name: "Success-Risk Focus"
+      criterion: "Questions assess execution risk, not NPV optimization"
+
+scope_level:
+  criteria:
+    - id: 18
+      name: "Scope Assignment"
+      criterion: "Each question has exactly one scope: component, topic, or project"
+      
+    - id: 19
+      name: "Scope Minimization"
+      criterion: "Questions use the narrowest scope that can fully answer them"
+

@@ -1,0 +1,200 @@
+# Scoring List v8g
+# Implements scoring_criteria_v4.yaml
+
+# =============================================================================
+# TOPICS
+# =============================================================================
+
+topics:
+  SITE: 4
+  PERMITTING: 5
+  RESOURCE: 4
+  OFFTAKE: 5
+  CAPITAL: 5
+  CONSTRUCTION: 4
+  INTERCONNECTION: 5
+  OPERATIONS: 3
+  INSURANCE: 3
+  SPONSOR: 3
+  PROJECT: 4
+
+# =============================================================================
+# COMPONENTS
+# =============================================================================
+
+components:
+  # SITE
+  LAND_CONTROL: { topic: SITE, importance: 5 }
+  SITE_CHARACTERISTICS: { topic: SITE, importance: 4 }
+  CONTAMINATION: { topic: SITE, importance: 3 }
+  PROTECTED_RESOURCES: { topic: SITE, importance: 4 }
+  SITE_MITIGATION: { topic: SITE, importance: 2 }
+  SITE_SYNTHESIS: { topic: SITE, importance: 3 }
+
+  # PERMITTING
+  LOCAL_APPROVALS: { topic: PERMITTING, importance: 5 }
+  MAJOR_REVIEWS: { topic: PERMITTING, importance: 4 }
+  PERMITTING_SYNTHESIS: { topic: PERMITTING, importance: 3 }
+
+  # RESOURCE
+  RESOURCE_SOLAR: { topic: RESOURCE, importance: 5 }
+  RESOURCE_WIND: { topic: RESOURCE, importance: 5 }
+  RESOURCE_BIOGAS: { topic: RESOURCE, importance: 5 }
+  RESOURCE_SYNTHESIS: { topic: RESOURCE, importance: 3 }
+
+  # OFFTAKE
+  CONTRACTED_REVENUE: { topic: OFFTAKE, importance: 5 }
+  MERCHANT_EXPOSURE: { topic: OFFTAKE, importance: 4 }
+  OFFTAKER_CREDIT: { topic: OFFTAKE, importance: 4 }
+  OFFTAKE_STORAGE: { topic: OFFTAKE, importance: 5 }
+  OFFTAKE_COMMUNITY: { topic: OFFTAKE, importance: 5 }
+  OFFTAKE_SYNTHESIS: { topic: OFFTAKE, importance: 3 }
+
+  # CAPITAL
+  DEBT_FINANCING: { topic: CAPITAL, importance: 5 }
+  EQUITY: { topic: CAPITAL, importance: 5 }
+  TAX_CREDITS: { topic: CAPITAL, importance: 4 }
+  BANKABILITY: { topic: CAPITAL, importance: 4 }
+  LEGAL_EXPOSURE: { topic: CAPITAL, importance: 3 }
+  CAPITAL_SYNTHESIS: { topic: CAPITAL, importance: 3 }
+
+  # CONSTRUCTION
+  EPC_EXECUTION: { topic: CONSTRUCTION, importance: 5 }
+  EQUIPMENT_SOLAR: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_WIND: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_STORAGE: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_BIOGAS: { topic: CONSTRUCTION, importance: 4 }
+  CONSTRUCTION_SYNTHESIS: { topic: CONSTRUCTION, importance: 3 }
+
+  # INTERCONNECTION
+  GRID_CONNECTION: { topic: INTERCONNECTION, importance: 5 }
+  GRID_COMPLIANCE: { topic: INTERCONNECTION, importance: 3 }
+  PIPELINE_INJECTION: { topic: INTERCONNECTION, importance: 5 }
+  COLOCATION_INTEGRATION: { topic: INTERCONNECTION, importance: 4 }
+  INTERCONNECTION_SYNTHESIS: { topic: INTERCONNECTION, importance: 3 }
+
+  # OPERATIONS
+  OPERATIONS_CONTRACTS: { topic: OPERATIONS, importance: 4 }
+  LIFECYCLE_PLANNING: { topic: OPERATIONS, importance: 4 }
+  OPERATIONS_SYNTHESIS: { topic: OPERATIONS, importance: 3 }
+
+  # INSURANCE
+  INSURANCE: { topic: INSURANCE, importance: 5 }
+  INSURANCE_SYNTHESIS: { topic: INSURANCE, importance: 3 }
+
+  # SPONSOR
+  DEVELOPER_CAPABILITY: { topic: SPONSOR, importance: 5 }
+  COMMUNITY_RELATIONS: { topic: SPONSOR, importance: 3 }
+  SPONSOR_SYNTHESIS: { topic: SPONSOR, importance: 3 }
+
+  # PROJECT
+  PROJECT_SYNTHESIS: { topic: PROJECT, importance: 5 }
+
+# =============================================================================
+# EXPECTATIONS
+# =============================================================================
+
+expectations:
+  
+  universal:
+    # SITE - every project needs site due diligence
+    - LAND_CONTROL
+    - SITE_CHARACTERISTICS
+    - CONTAMINATION
+    - PROTECTED_RESOURCES
+    - SITE_MITIGATION
+    - SITE_SYNTHESIS
+    
+    # PERMITTING - every project needs approvals
+    - LOCAL_APPROVALS
+    - MAJOR_REVIEWS
+    - PERMITTING_SYNTHESIS
+    
+    # RESOURCE - synthesis is universal, specific type is category choice
+    - RESOURCE_SYNTHESIS
+    
+    # OFFTAKE - credit and synthesis are universal
+    - OFFTAKER_CREDIT
+    - OFFTAKE_SYNTHESIS
+    
+    # CAPITAL - bankability and synthesis are universal
+    - BANKABILITY
+    - LEGAL_EXPOSURE
+    - CAPITAL_SYNTHESIS
+    
+    # CONSTRUCTION - execution and synthesis are universal
+    - EPC_EXECUTION
+    - CONSTRUCTION_SYNTHESIS
+    
+    # INTERCONNECTION - compliance and synthesis are universal
+    - GRID_COMPLIANCE
+    - INTERCONNECTION_SYNTHESIS
+    
+    # OPERATIONS - all universal
+    - OPERATIONS_CONTRACTS
+    - LIFECYCLE_PLANNING
+    - OPERATIONS_SYNTHESIS
+    
+    # INSURANCE - all universal
+    - INSURANCE
+    - INSURANCE_SYNTHESIS
+    
+    # SPONSOR - all universal
+    - DEVELOPER_CAPABILITY
+    - COMMUNITY_RELATIONS
+    - SPONSOR_SYNTHESIS
+    
+    # PROJECT
+    - PROJECT_SYNTHESIS
+
+  category_choice:
+    
+    resource_type:
+      description: "Every project has a resource"
+      components:
+        - RESOURCE_SOLAR
+        - RESOURCE_WIND
+        - RESOURCE_BIOGAS
+    
+    revenue_model:
+      description: "Every project has revenue"
+      components:
+        - CONTRACTED_REVENUE
+        - MERCHANT_EXPOSURE
+        - OFFTAKE_STORAGE
+        - OFFTAKE_COMMUNITY
+    
+    capital_source:
+      description: "Every project has capital"
+      components:
+        - DEBT_FINANCING
+        - EQUITY
+        - TAX_CREDITS
+    
+    equipment_type:
+      description: "Every project has equipment"
+      components:
+        - EQUIPMENT_SOLAR
+        - EQUIPMENT_WIND
+        - EQUIPMENT_STORAGE
+        - EQUIPMENT_BIOGAS
+    
+    connection_type:
+      description: "Every project connects to offtake"
+      components:
+        - GRID_CONNECTION
+        - PIPELINE_INJECTION
+        - COLOCATION_INTEGRATION
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  topics: 11
+  components: 46
+  universal: 31
+  in_category_choices: 15
+
+
+

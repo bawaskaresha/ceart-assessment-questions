@@ -1,0 +1,96 @@
+# Scoring Criteria
+
+principles:
+  - id: 1
+    name: "Components Are Primary"
+    principle: "Components are the primary scoring unit; topics are for organization"
+
+  - id: 2
+    name: "Weights Reflect Materiality"
+    principle: "Different risks have different materiality; scoring reflects relative importance"
+      
+  - id: 3
+    name: "Simplicity vs Accuracy"
+    principle: "Scoring should be simple enough to understand while reflecting true risk"
+
+weight_derivation:
+  step_1:
+    name: "Assign Topic Importance"
+    scale: "1-5"
+    guidance:
+      5: "Critical (project cannot proceed without this)"
+      4: "Essential (must be resolved for financing/construction)"
+      3: "Important (required but with more flexibility)"
+      2: "Secondary (affects quality but not viability)"
+      1: "Minor (nice to have)"
+  
+  step_2:
+    name: "Assign Within-Topic Component Importance"
+    scale: "1-5"
+    guidance:
+      5: "Dominant (primary driver of topic risk)"
+      4: "Major (significant contributor)"
+      3: "Moderate (meaningful but not dominant)"
+      2: "Supporting (contributes but less critical)"
+      1: "Minor (small contribution)"
+  
+  step_3:
+    name: "Calculate Raw Weights"
+    formula: "Raw_Weight = Topic_Importance × Within_Topic_Importance"
+  
+  step_4:
+    name: "Normalize to 100%"
+    formula: "Final_Weight = Raw_Weight / Sum(All_Raw_Weights) × 100%"
+
+magnitude:
+  component_types:
+    magnitude_relevant:
+      description: "Components with quantifiable $ exposure"
+      categories:
+        - name: "revenue"
+          unit: "$/year"
+        - name: "capital_in"
+          unit: "$"
+        - name: "capital_cost"
+          unit: "$"
+        - name: "operating_cost"
+          unit: "$/year"
+    
+    structural:
+      description: "Components that are pass/fail, no $ magnitude"
+  
+  blend_parameter:
+    name: "M"
+    default: 1.0
+    effect: "M = 1 allows magnitude to double effective weight"
+  
+  formula: |
+    For magnitude-relevant: effective_weight = structural_weight × (1 + magnitude_share × M)
+    For structural: effective_weight = structural_weight
+
+synthesis:
+  topic_synthesis:
+    pattern: "{TOPIC_NAME}_SYNTHESIS"
+    purpose: "Cross-component integration within topic"
+  
+  project_synthesis:
+    purpose: "Cross-topic integration across project"
+
+calculation:
+  component_score: "Passed_Questions / Total_Questions × 100%"
+  
+  topic_score: "Σ(Component_Score × Effective_Weight) / Σ(Effective_Weight) within topic"
+  
+  overall_score: "Σ(Component_Score × Effective_Weight) / Σ(Effective_Weight) across all components"
+
+classification_guidance:
+  magnitude_relevant_indicators:
+    - "Has a clear $ value in project budget or pro forma"
+    - "Risk materiality scales with dollar amount"
+    - "Represents a revenue stream, funding source, or cost item"
+  
+  structural_indicators:
+    - "Binary in nature (have it or don't)"
+    - "No meaningful way to assign dollar value"
+    - "Represents approvals, rights, capabilities"
+

@@ -1,0 +1,256 @@
+# Scoring List v8h
+# Implements scoring_criteria_v5.yaml
+#
+# Changes from v8g:
+# - PROJECT topic: 4 → 2 (only has synthesis, should have lower overall weight)
+# - Synthesis importance adjusted by topic composition:
+#   - Topics with 5+ core components: synthesis = 2
+#   - Topics with 2-4 core components: synthesis = 1
+#   - This keeps synthesis share in the 10-15% range across topics
+
+# =============================================================================
+# TOPICS
+# =============================================================================
+
+topics:
+  SITE: 4
+  PERMITTING: 5
+  RESOURCE: 4
+  OFFTAKE: 5
+  CAPITAL: 5
+  CONSTRUCTION: 4
+  INTERCONNECTION: 5
+  OPERATIONS: 3
+  INSURANCE: 3
+  SPONSOR: 3
+  PROJECT: 2  # Only synthesis; lower topic weight
+
+# Topic weight calculation (sum = 43):
+# SITE:           4/43 =  9.3%
+# PERMITTING:     5/43 = 11.6%
+# RESOURCE:       4/43 =  9.3%
+# OFFTAKE:        5/43 = 11.6%
+# CAPITAL:        5/43 = 11.6%
+# CONSTRUCTION:   4/43 =  9.3%
+# INTERCONNECTION:5/43 = 11.6%
+# OPERATIONS:     3/43 =  7.0%
+# INSURANCE:      3/43 =  7.0%
+# SPONSOR:        3/43 =  7.0%
+# PROJECT:        2/43 =  4.7%
+
+# =============================================================================
+# COMPONENTS
+# =============================================================================
+
+components:
+  # SITE (5 core + synthesis)
+  # Sum = 5+4+3+4+2+2 = 20, synthesis = 2/20 = 10%
+  LAND_CONTROL: { topic: SITE, importance: 5 }
+  SITE_CHARACTERISTICS: { topic: SITE, importance: 4 }
+  CONTAMINATION: { topic: SITE, importance: 3 }
+  PROTECTED_RESOURCES: { topic: SITE, importance: 4 }
+  SITE_MITIGATION: { topic: SITE, importance: 2 }
+  SITE_SYNTHESIS: { topic: SITE, importance: 2 }
+
+  # PERMITTING (2 core + synthesis)
+  # Sum = 5+4+1 = 10, synthesis = 1/10 = 10%
+  LOCAL_APPROVALS: { topic: PERMITTING, importance: 5 }
+  MAJOR_REVIEWS: { topic: PERMITTING, importance: 4 }
+  PERMITTING_SYNTHESIS: { topic: PERMITTING, importance: 1 }
+
+  # RESOURCE (3 core + synthesis, but only 1 applies per project)
+  # For solar: sum = 5+1 = 6, synthesis = 1/6 = 17%
+  # Slightly higher but acceptable for thin topic
+  RESOURCE_SOLAR: { topic: RESOURCE, importance: 5 }
+  RESOURCE_WIND: { topic: RESOURCE, importance: 5 }
+  RESOURCE_BIOGAS: { topic: RESOURCE, importance: 5 }
+  RESOURCE_SYNTHESIS: { topic: RESOURCE, importance: 1 }
+
+  # OFFTAKE (5 core + synthesis, but typically 1-2 apply)
+  # For contracted only: sum = 5+4+1 = 10, synthesis = 1/10 = 10%
+  CONTRACTED_REVENUE: { topic: OFFTAKE, importance: 5 }
+  MERCHANT_EXPOSURE: { topic: OFFTAKE, importance: 4 }
+  OFFTAKER_CREDIT: { topic: OFFTAKE, importance: 4 }
+  OFFTAKE_STORAGE: { topic: OFFTAKE, importance: 5 }
+  OFFTAKE_COMMUNITY: { topic: OFFTAKE, importance: 5 }
+  OFFTAKE_SYNTHESIS: { topic: OFFTAKE, importance: 1 }
+
+  # CAPITAL (5 core + synthesis)
+  # Sum = 5+5+4+4+3+2 = 23, synthesis = 2/23 = 9%
+  DEBT_FINANCING: { topic: CAPITAL, importance: 5 }
+  EQUITY: { topic: CAPITAL, importance: 5 }
+  TAX_CREDITS: { topic: CAPITAL, importance: 4 }
+  BANKABILITY: { topic: CAPITAL, importance: 4 }
+  LEGAL_EXPOSURE: { topic: CAPITAL, importance: 3 }
+  CAPITAL_SYNTHESIS: { topic: CAPITAL, importance: 2 }
+
+  # CONSTRUCTION (5 core + synthesis, but typically 1-2 equipment types)
+  # For solar: sum = 5+4+2 = 11, synthesis = 2/11 = 18%
+  # Slightly higher but acceptable
+  EPC_EXECUTION: { topic: CONSTRUCTION, importance: 5 }
+  EQUIPMENT_SOLAR: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_WIND: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_STORAGE: { topic: CONSTRUCTION, importance: 4 }
+  EQUIPMENT_BIOGAS: { topic: CONSTRUCTION, importance: 4 }
+  CONSTRUCTION_SYNTHESIS: { topic: CONSTRUCTION, importance: 2 }
+
+  # INTERCONNECTION (4 core + synthesis, but typically 1-2 connection types)
+  # For grid only: sum = 5+3+2 = 10, synthesis = 2/10 = 20%
+  GRID_CONNECTION: { topic: INTERCONNECTION, importance: 5 }
+  GRID_COMPLIANCE: { topic: INTERCONNECTION, importance: 3 }
+  PIPELINE_INJECTION: { topic: INTERCONNECTION, importance: 5 }
+  COLOCATION_INTEGRATION: { topic: INTERCONNECTION, importance: 4 }
+  INTERCONNECTION_SYNTHESIS: { topic: INTERCONNECTION, importance: 2 }
+
+  # OPERATIONS (2 core + synthesis)
+  # Sum = 4+4+1 = 9, synthesis = 1/9 = 11%
+  OPERATIONS_CONTRACTS: { topic: OPERATIONS, importance: 4 }
+  LIFECYCLE_PLANNING: { topic: OPERATIONS, importance: 4 }
+  OPERATIONS_SYNTHESIS: { topic: OPERATIONS, importance: 1 }
+
+  # INSURANCE (1 core + synthesis)
+  # Sum = 5+1 = 6, synthesis = 1/6 = 17%
+  INSURANCE: { topic: INSURANCE, importance: 5 }
+  INSURANCE_SYNTHESIS: { topic: INSURANCE, importance: 1 }
+
+  # SPONSOR (2 core + synthesis)
+  # Sum = 5+3+1 = 9, synthesis = 1/9 = 11%
+  DEVELOPER_CAPABILITY: { topic: SPONSOR, importance: 5 }
+  COMMUNITY_RELATIONS: { topic: SPONSOR, importance: 3 }
+  SPONSOR_SYNTHESIS: { topic: SPONSOR, importance: 1 }
+
+  # PROJECT (synthesis only)
+  # 100% of topic, but topic weight is only 4.7%
+  PROJECT_SYNTHESIS: { topic: PROJECT, importance: 5 }
+
+# =============================================================================
+# EXPECTATIONS
+# =============================================================================
+
+expectations:
+  
+  universal:
+    # SITE - every project needs site due diligence
+    - LAND_CONTROL
+    - SITE_CHARACTERISTICS
+    - CONTAMINATION
+    - PROTECTED_RESOURCES
+    - SITE_MITIGATION
+    - SITE_SYNTHESIS
+    
+    # PERMITTING - every project needs approvals
+    - LOCAL_APPROVALS
+    - MAJOR_REVIEWS
+    - PERMITTING_SYNTHESIS
+    
+    # RESOURCE - synthesis is universal, specific type is category choice
+    - RESOURCE_SYNTHESIS
+    
+    # OFFTAKE - credit and synthesis are universal
+    - OFFTAKER_CREDIT
+    - OFFTAKE_SYNTHESIS
+    
+    # CAPITAL - bankability and synthesis are universal
+    - BANKABILITY
+    - LEGAL_EXPOSURE
+    - CAPITAL_SYNTHESIS
+    
+    # CONSTRUCTION - execution and synthesis are universal
+    - EPC_EXECUTION
+    - CONSTRUCTION_SYNTHESIS
+    
+    # INTERCONNECTION - compliance and synthesis are universal
+    - GRID_COMPLIANCE
+    - INTERCONNECTION_SYNTHESIS
+    
+    # OPERATIONS - all universal
+    - OPERATIONS_CONTRACTS
+    - LIFECYCLE_PLANNING
+    - OPERATIONS_SYNTHESIS
+    
+    # INSURANCE - all universal
+    - INSURANCE
+    - INSURANCE_SYNTHESIS
+    
+    # SPONSOR - all universal
+    - DEVELOPER_CAPABILITY
+    - COMMUNITY_RELATIONS
+    - SPONSOR_SYNTHESIS
+    
+    # PROJECT
+    - PROJECT_SYNTHESIS
+
+  category_choice:
+    
+    resource_type:
+      description: "Every project has a resource"
+      components:
+        - RESOURCE_SOLAR
+        - RESOURCE_WIND
+        - RESOURCE_BIOGAS
+    
+    revenue_model:
+      description: "Every project has revenue"
+      components:
+        - CONTRACTED_REVENUE
+        - MERCHANT_EXPOSURE
+        - OFFTAKE_STORAGE
+        - OFFTAKE_COMMUNITY
+    
+    capital_source:
+      description: "Every project has capital"
+      components:
+        - DEBT_FINANCING
+        - EQUITY
+        - TAX_CREDITS
+    
+    equipment_type:
+      description: "Every project has equipment"
+      components:
+        - EQUIPMENT_SOLAR
+        - EQUIPMENT_WIND
+        - EQUIPMENT_STORAGE
+        - EQUIPMENT_BIOGAS
+    
+    connection_type:
+      description: "Every project connects to offtake"
+      components:
+        - GRID_CONNECTION
+        - PIPELINE_INJECTION
+        - COLOCATION_INTEGRATION
+
+# =============================================================================
+# SYNTHESIS SHARE SUMMARY
+# =============================================================================
+
+synthesis_shares:
+  # Based on typical project (one resource, one equipment, one connection)
+  SITE_SYNTHESIS: "2/20 = 10%"
+  PERMITTING_SYNTHESIS: "1/10 = 10%"
+  RESOURCE_SYNTHESIS: "1/6 = 17%"
+  OFFTAKE_SYNTHESIS: "1/10 = 10%"
+  CAPITAL_SYNTHESIS: "2/23 = 9%"
+  CONSTRUCTION_SYNTHESIS: "2/11 = 18%"
+  INTERCONNECTION_SYNTHESIS: "2/10 = 20%"
+  OPERATIONS_SYNTHESIS: "1/9 = 11%"
+  INSURANCE_SYNTHESIS: "1/6 = 17%"
+  SPONSOR_SYNTHESIS: "1/9 = 11%"
+  PROJECT_SYNTHESIS: "100% of 4.7% topic"
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  topics: 11
+  components: 46
+  universal: 31
+  in_category_choices: 15
+  
+  key_changes_from_v8g:
+    - "PROJECT topic importance: 4 → 2"
+    - "All synthesis components: adjusted for relative composition"
+    - "Synthesis shares now target 10-20% range within topics"
+
+
+

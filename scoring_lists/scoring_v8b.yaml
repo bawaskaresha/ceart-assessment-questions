@@ -1,0 +1,582 @@
+# Scoring List v8b
+# For use with components_v8.md and questions_v8b.py
+#
+# Changes from v8:
+# - Corrected raw weight sum (772, not 762)
+# - Recalculated all normalized weights
+# - Verified question counts against questions_v8b.py
+# - Corrected topic weight rollups
+
+magnitude_blend_parameter:
+  M: 1.0  # M=1 allows magnitude to double effective weight
+
+# =============================================================================
+# TOPIC IMPORTANCE
+# Scale: 5=Critical, 4=Essential, 3=Important, 2=Secondary, 1=Minor
+# =============================================================================
+
+topic_importance:
+  SITE: 4          # Essential - foundation for everything else
+  PERMITTING: 5    # Critical - project cannot proceed without approvals
+  RESOURCE: 4      # Essential - drives revenue and bankability
+  OFFTAKE: 5       # Critical - revenue certainty required for financing
+  CAPITAL: 5       # Critical - no financing, no project
+  CONSTRUCTION: 4  # Essential - execution risk is major lender concern
+  INTERCONNECTION: 5  # Critical - can't sell power without grid connection
+  OPERATIONS: 3    # Important - affects long-term value but not viability
+  INSURANCE: 3     # Important - lender requirement but standardized
+  SPONSOR: 3       # Important - execution capability matters
+  PROJECT: 4       # Essential - integration and fatal flaw detection
+
+# =============================================================================
+# COMPONENT IMPORTANCE WITHIN TOPIC
+# Scale: 5=Dominant, 4=Major, 3=Moderate, 2=Supporting, 1=Minor
+# =============================================================================
+
+component_importance_within_topic:
+  # SITE (Topic: 4)
+  LAND_CONTROL: 5           # Dominant - no site control, no project
+  SITE_CHARACTERISTICS: 4   # Major - buildability
+  CONTAMINATION: 3          # Moderate - can be mitigated
+  PROTECTED_RESOURCES: 4    # Major - can be project killer
+  SITE_MITIGATION: 2        # Supporting - cost item
+  SITE_SYNTHESIS: 3         # Moderate - integration
+  
+  # PERMITTING (Topic: 5)
+  LOCAL_APPROVALS: 5        # Dominant - most projects need local permits
+  MAJOR_REVIEWS: 4          # Major - NEPA/CEQA can be critical
+  PERMITTING_SYNTHESIS: 3   # Moderate - integration
+  
+  # RESOURCE (Topic: 4)
+  RESOURCE_SOLAR: 5         # Dominant (for solar projects)
+  RESOURCE_WIND: 5          # Dominant (for wind projects)
+  RESOURCE_BIOGAS: 5        # Dominant (for biogas projects)
+  RESOURCE_SYNTHESIS: 3     # Moderate - integration
+  
+  # OFFTAKE (Topic: 5)
+  CONTRACTED_REVENUE: 5     # Dominant - primary revenue certainty
+  MERCHANT_EXPOSURE: 4      # Major - risk assessment
+  OFFTAKER_CREDIT: 4        # Major - counterparty risk
+  OFFTAKE_STORAGE: 5        # Dominant (for storage projects)
+  OFFTAKE_COMMUNITY: 5      # Dominant (for community solar)
+  OFFTAKE_SYNTHESIS: 3      # Moderate - integration
+  
+  # CAPITAL (Topic: 5)
+  DEBT_FINANCING: 5         # Dominant - most projects use debt
+  EQUITY: 5                 # Dominant - required for all projects
+  TAX_CREDITS: 4            # Major - significant value driver
+  BANKABILITY: 4            # Major - lender gate
+  LEGAL_EXPOSURE: 3         # Moderate - can derail but often manageable
+  CAPITAL_SYNTHESIS: 3      # Moderate - integration
+  
+  # CONSTRUCTION (Topic: 4)
+  EPC_EXECUTION: 5          # Dominant - contractor performance
+  EQUIPMENT_SOLAR: 4        # Major (for solar projects)
+  EQUIPMENT_WIND: 4         # Major (for wind projects)
+  EQUIPMENT_STORAGE: 4      # Major (for storage projects)
+  EQUIPMENT_BIOGAS: 4       # Major (for biogas projects)
+  CONSTRUCTION_SYNTHESIS: 3 # Moderate - integration
+  
+  # INTERCONNECTION (Topic: 5)
+  GRID_CONNECTION: 5        # Dominant - critical path item
+  GRID_COMPLIANCE: 3        # Moderate - ongoing requirement
+  PIPELINE_INJECTION: 5     # Dominant (for RNG projects)
+  COLOCATION_INTEGRATION: 4 # Major (for hybrid projects)
+  INTERCONNECTION_SYNTHESIS: 3  # Moderate - integration
+  
+  # OPERATIONS (Topic: 3)
+  OPERATIONS_CONTRACTS: 4   # Major - O&M performance
+  LIFECYCLE_PLANNING: 4     # Major - long-term costs
+  OPERATIONS_SYNTHESIS: 3   # Moderate - integration
+  
+  # INSURANCE (Topic: 3)
+  INSURANCE: 5              # Dominant - only core component
+  INSURANCE_SYNTHESIS: 3    # Moderate - integration
+  
+  # SPONSOR (Topic: 3)
+  DEVELOPER_CAPABILITY: 5   # Dominant - execution risk
+  COMMUNITY_RELATIONS: 3    # Moderate - can derail but often manageable
+  SPONSOR_SYNTHESIS: 3      # Moderate - integration
+  
+  # PROJECT (Topic: 4)
+  PROJECT_SYNTHESIS: 5      # Dominant - only component, integration
+
+# =============================================================================
+# RAW WEIGHTS (Topic × Component)
+# =============================================================================
+
+raw_weights:
+  # SITE (4 × component) = 84
+  LAND_CONTROL: 20          # 4 × 5
+  SITE_CHARACTERISTICS: 16  # 4 × 4
+  CONTAMINATION: 12         # 4 × 3
+  PROTECTED_RESOURCES: 16   # 4 × 4
+  SITE_MITIGATION: 8        # 4 × 2
+  SITE_SYNTHESIS: 12        # 4 × 3
+  
+  # PERMITTING (5 × component) = 60
+  LOCAL_APPROVALS: 25       # 5 × 5
+  MAJOR_REVIEWS: 20         # 5 × 4
+  PERMITTING_SYNTHESIS: 15  # 5 × 3
+  
+  # RESOURCE (4 × component) = 72
+  RESOURCE_SOLAR: 20        # 4 × 5
+  RESOURCE_WIND: 20         # 4 × 5
+  RESOURCE_BIOGAS: 20       # 4 × 5
+  RESOURCE_SYNTHESIS: 12    # 4 × 3
+  
+  # OFFTAKE (5 × component) = 130
+  CONTRACTED_REVENUE: 25    # 5 × 5
+  MERCHANT_EXPOSURE: 20     # 5 × 4
+  OFFTAKER_CREDIT: 20       # 5 × 4
+  OFFTAKE_STORAGE: 25       # 5 × 5
+  OFFTAKE_COMMUNITY: 25     # 5 × 5
+  OFFTAKE_SYNTHESIS: 15     # 5 × 3
+  
+  # CAPITAL (5 × component) = 120
+  DEBT_FINANCING: 25        # 5 × 5
+  EQUITY: 25                # 5 × 5
+  TAX_CREDITS: 20           # 5 × 4
+  BANKABILITY: 20           # 5 × 4
+  LEGAL_EXPOSURE: 15        # 5 × 3
+  CAPITAL_SYNTHESIS: 15     # 5 × 3
+  
+  # CONSTRUCTION (4 × component) = 96
+  EPC_EXECUTION: 20         # 4 × 5
+  EQUIPMENT_SOLAR: 16       # 4 × 4
+  EQUIPMENT_WIND: 16        # 4 × 4
+  EQUIPMENT_STORAGE: 16     # 4 × 4
+  EQUIPMENT_BIOGAS: 16      # 4 × 4
+  CONSTRUCTION_SYNTHESIS: 12  # 4 × 3
+  
+  # INTERCONNECTION (5 × component) = 100
+  GRID_CONNECTION: 25       # 5 × 5
+  GRID_COMPLIANCE: 15       # 5 × 3
+  PIPELINE_INJECTION: 25    # 5 × 5
+  COLOCATION_INTEGRATION: 20  # 5 × 4
+  INTERCONNECTION_SYNTHESIS: 15  # 5 × 3
+  
+  # OPERATIONS (3 × component) = 33
+  OPERATIONS_CONTRACTS: 12  # 3 × 4
+  LIFECYCLE_PLANNING: 12    # 3 × 4
+  OPERATIONS_SYNTHESIS: 9   # 3 × 3
+  
+  # INSURANCE (3 × component) = 24
+  INSURANCE: 15             # 3 × 5
+  INSURANCE_SYNTHESIS: 9    # 3 × 3
+  
+  # SPONSOR (3 × component) = 33
+  DEVELOPER_CAPABILITY: 15  # 3 × 5
+  COMMUNITY_RELATIONS: 9    # 3 × 3
+  SPONSOR_SYNTHESIS: 9      # 3 × 3
+  
+  # PROJECT (4 × component) = 20
+  PROJECT_SYNTHESIS: 20     # 4 × 5
+
+# TOTAL RAW WEIGHTS: 84+60+72+130+120+96+100+33+24+33+20 = 772
+
+# =============================================================================
+# NORMALIZED WEIGHTS (Raw / 772 × 100%)
+# =============================================================================
+
+normalized_weights:
+  # SITE (84/772 = 10.88%)
+  LAND_CONTROL: 2.59%       # 20/772
+  SITE_CHARACTERISTICS: 2.07%  # 16/772
+  CONTAMINATION: 1.55%      # 12/772
+  PROTECTED_RESOURCES: 2.07%  # 16/772
+  SITE_MITIGATION: 1.04%    # 8/772
+  SITE_SYNTHESIS: 1.55%     # 12/772
+  
+  # PERMITTING (60/772 = 7.77%)
+  LOCAL_APPROVALS: 3.24%    # 25/772
+  MAJOR_REVIEWS: 2.59%      # 20/772
+  PERMITTING_SYNTHESIS: 1.94%  # 15/772
+  
+  # RESOURCE (72/772 = 9.33%)
+  RESOURCE_SOLAR: 2.59%     # 20/772
+  RESOURCE_WIND: 2.59%      # 20/772
+  RESOURCE_BIOGAS: 2.59%    # 20/772
+  RESOURCE_SYNTHESIS: 1.55% # 12/772
+  
+  # OFFTAKE (130/772 = 16.84%)
+  CONTRACTED_REVENUE: 3.24% # 25/772
+  MERCHANT_EXPOSURE: 2.59%  # 20/772
+  OFFTAKER_CREDIT: 2.59%    # 20/772
+  OFFTAKE_STORAGE: 3.24%    # 25/772
+  OFFTAKE_COMMUNITY: 3.24%  # 25/772
+  OFFTAKE_SYNTHESIS: 1.94%  # 15/772
+  
+  # CAPITAL (120/772 = 15.54%)
+  DEBT_FINANCING: 3.24%     # 25/772
+  EQUITY: 3.24%             # 25/772
+  TAX_CREDITS: 2.59%        # 20/772
+  BANKABILITY: 2.59%        # 20/772
+  LEGAL_EXPOSURE: 1.94%     # 15/772
+  CAPITAL_SYNTHESIS: 1.94%  # 15/772
+  
+  # CONSTRUCTION (96/772 = 12.44%)
+  EPC_EXECUTION: 2.59%      # 20/772
+  EQUIPMENT_SOLAR: 2.07%    # 16/772
+  EQUIPMENT_WIND: 2.07%     # 16/772
+  EQUIPMENT_STORAGE: 2.07%  # 16/772
+  EQUIPMENT_BIOGAS: 2.07%   # 16/772
+  CONSTRUCTION_SYNTHESIS: 1.55%  # 12/772
+  
+  # INTERCONNECTION (100/772 = 12.95%)
+  GRID_CONNECTION: 3.24%    # 25/772
+  GRID_COMPLIANCE: 1.94%    # 15/772
+  PIPELINE_INJECTION: 3.24% # 25/772
+  COLOCATION_INTEGRATION: 2.59%  # 20/772
+  INTERCONNECTION_SYNTHESIS: 1.94%  # 15/772
+  
+  # OPERATIONS (33/772 = 4.27%)
+  OPERATIONS_CONTRACTS: 1.55%  # 12/772
+  LIFECYCLE_PLANNING: 1.55%   # 12/772
+  OPERATIONS_SYNTHESIS: 1.17% # 9/772
+  
+  # INSURANCE (24/772 = 3.11%)
+  INSURANCE: 1.94%          # 15/772
+  INSURANCE_SYNTHESIS: 1.17%  # 9/772
+  
+  # SPONSOR (33/772 = 4.27%)
+  DEVELOPER_CAPABILITY: 1.94%  # 15/772
+  COMMUNITY_RELATIONS: 1.17%  # 9/772
+  SPONSOR_SYNTHESIS: 1.17%    # 9/772
+  
+  # PROJECT (20/772 = 2.59%)
+  PROJECT_SYNTHESIS: 2.59%  # 20/772
+
+# =============================================================================
+# COMPONENT METADATA
+# =============================================================================
+
+component_metadata:
+  magnitude_relevant:
+    # Revenue ($/year)
+    - component: RESOURCE_SOLAR
+      category: revenue
+      unit: "$/year"
+    - component: RESOURCE_WIND
+      category: revenue
+      unit: "$/year"
+    - component: RESOURCE_BIOGAS
+      category: revenue
+      unit: "$/year"
+    - component: CONTRACTED_REVENUE
+      category: revenue
+      unit: "$/year"
+    - component: MERCHANT_EXPOSURE
+      category: revenue
+      unit: "$/year"
+    - component: OFFTAKE_STORAGE
+      category: revenue
+      unit: "$/year"
+    - component: OFFTAKE_COMMUNITY
+      category: revenue
+      unit: "$/year"
+    - component: PIPELINE_INJECTION
+      category: revenue
+      unit: "$/year"
+    
+    # Capital In ($)
+    - component: DEBT_FINANCING
+      category: capital_in
+      unit: "$"
+    - component: EQUITY
+      category: capital_in
+      unit: "$"
+    - component: TAX_CREDITS
+      category: capital_in
+      unit: "$"
+    
+    # Capital Cost ($)
+    - component: SITE_CHARACTERISTICS
+      category: capital_cost
+      unit: "$"
+    - component: CONTAMINATION
+      category: capital_cost
+      unit: "$"
+    - component: SITE_MITIGATION
+      category: capital_cost
+      unit: "$"
+    - component: EPC_EXECUTION
+      category: capital_cost
+      unit: "$"
+    - component: EQUIPMENT_SOLAR
+      category: capital_cost
+      unit: "$"
+    - component: EQUIPMENT_WIND
+      category: capital_cost
+      unit: "$"
+    - component: EQUIPMENT_STORAGE
+      category: capital_cost
+      unit: "$"
+    - component: EQUIPMENT_BIOGAS
+      category: capital_cost
+      unit: "$"
+    - component: GRID_CONNECTION
+      category: capital_cost
+      unit: "$"
+    - component: LEGAL_EXPOSURE
+      category: capital_cost
+      unit: "$"
+    
+    # Operating Cost ($/year)
+    - component: LAND_CONTROL
+      category: operating_cost
+      unit: "$/year"
+    - component: GRID_COMPLIANCE
+      category: operating_cost
+      unit: "$/year"
+    - component: OPERATIONS_CONTRACTS
+      category: operating_cost
+      unit: "$/year"
+    - component: LIFECYCLE_PLANNING
+      category: operating_cost
+      unit: "$/year"
+  
+  structural:
+    - PROTECTED_RESOURCES
+    - SITE_SYNTHESIS
+    - LOCAL_APPROVALS
+    - MAJOR_REVIEWS
+    - PERMITTING_SYNTHESIS
+    - RESOURCE_SYNTHESIS
+    - OFFTAKER_CREDIT
+    - OFFTAKE_SYNTHESIS
+    - BANKABILITY
+    - CAPITAL_SYNTHESIS
+    - CONSTRUCTION_SYNTHESIS
+    - COLOCATION_INTEGRATION
+    - INTERCONNECTION_SYNTHESIS
+    - OPERATIONS_SYNTHESIS
+    - INSURANCE
+    - INSURANCE_SYNTHESIS
+    - DEVELOPER_CAPABILITY
+    - COMMUNITY_RELATIONS
+    - SPONSOR_SYNTHESIS
+    - PROJECT_SYNTHESIS
+
+# =============================================================================
+# TOPIC WEIGHT ROLLUP
+# =============================================================================
+
+topic_weight_rollup:
+  SITE: 10.88%        # 84/772
+  PERMITTING: 7.77%   # 60/772
+  RESOURCE: 9.33%     # 72/772
+  OFFTAKE: 16.84%     # 130/772
+  CAPITAL: 15.54%     # 120/772
+  CONSTRUCTION: 12.44%  # 96/772
+  INTERCONNECTION: 12.95%  # 100/772
+  OPERATIONS: 4.27%   # 33/772
+  INSURANCE: 3.11%    # 24/772
+  SPONSOR: 4.27%      # 33/772
+  PROJECT: 2.59%      # 20/772
+
+# =============================================================================
+# QUESTION COUNTS (verified from questions_v8b.py)
+# =============================================================================
+
+question_counts:
+  # SITE (28 total)
+  LAND_CONTROL: 6
+  SITE_CHARACTERISTICS: 6
+  CONTAMINATION: 4
+  PROTECTED_RESOURCES: 6
+  SITE_MITIGATION: 4
+  SITE_SYNTHESIS: 2
+  
+  # PERMITTING (13 total)
+  LOCAL_APPROVALS: 6
+  MAJOR_REVIEWS: 5
+  PERMITTING_SYNTHESIS: 2
+  
+  # RESOURCE (25 total)
+  RESOURCE_SOLAR: 7
+  RESOURCE_WIND: 9
+  RESOURCE_BIOGAS: 7
+  RESOURCE_SYNTHESIS: 2
+  
+  # OFFTAKE (30 total)
+  CONTRACTED_REVENUE: 8
+  MERCHANT_EXPOSURE: 5
+  OFFTAKER_CREDIT: 4
+  OFFTAKE_STORAGE: 6
+  OFFTAKE_COMMUNITY: 5
+  OFFTAKE_SYNTHESIS: 2
+  
+  # CAPITAL (39 total)
+  DEBT_FINANCING: 9
+  EQUITY: 8
+  TAX_CREDITS: 6
+  BANKABILITY: 7
+  LEGAL_EXPOSURE: 6
+  CAPITAL_SYNTHESIS: 3
+  
+  # CONSTRUCTION (47 total)
+  EPC_EXECUTION: 9
+  EQUIPMENT_SOLAR: 9
+  EQUIPMENT_WIND: 11
+  EQUIPMENT_STORAGE: 9
+  EQUIPMENT_BIOGAS: 7
+  CONSTRUCTION_SYNTHESIS: 2
+  
+  # INTERCONNECTION (27 total)
+  GRID_CONNECTION: 9
+  GRID_COMPLIANCE: 5
+  PIPELINE_INJECTION: 6
+  COLOCATION_INTEGRATION: 5
+  INTERCONNECTION_SYNTHESIS: 2
+  
+  # OPERATIONS (16 total)
+  OPERATIONS_CONTRACTS: 7
+  LIFECYCLE_PLANNING: 7
+  OPERATIONS_SYNTHESIS: 2
+  
+  # INSURANCE (10 total)
+  INSURANCE: 8
+  INSURANCE_SYNTHESIS: 2
+  
+  # SPONSOR (13 total)
+  DEVELOPER_CAPABILITY: 6
+  COMMUNITY_RELATIONS: 5
+  SPONSOR_SYNTHESIS: 2
+  
+  # PROJECT (4 total)
+  PROJECT_SYNTHESIS: 4
+
+# TOTAL QUESTIONS: 252
+
+# =============================================================================
+# ROUTING (components that only apply to certain project types)
+# =============================================================================
+
+routing:
+  universal:
+    - LAND_CONTROL
+    - SITE_CHARACTERISTICS
+    - CONTAMINATION
+    - PROTECTED_RESOURCES
+    - SITE_MITIGATION
+    - SITE_SYNTHESIS
+    - LOCAL_APPROVALS
+    - MAJOR_REVIEWS
+    - PERMITTING_SYNTHESIS
+    - RESOURCE_SYNTHESIS
+    - CONTRACTED_REVENUE
+    - MERCHANT_EXPOSURE
+    - OFFTAKER_CREDIT
+    - OFFTAKE_SYNTHESIS
+    - DEBT_FINANCING
+    - EQUITY
+    - TAX_CREDITS
+    - BANKABILITY
+    - LEGAL_EXPOSURE
+    - CAPITAL_SYNTHESIS
+    - EPC_EXECUTION
+    - CONSTRUCTION_SYNTHESIS
+    - GRID_CONNECTION
+    - GRID_COMPLIANCE
+    - INTERCONNECTION_SYNTHESIS
+    - OPERATIONS_CONTRACTS
+    - LIFECYCLE_PLANNING
+    - OPERATIONS_SYNTHESIS
+    - INSURANCE
+    - INSURANCE_SYNTHESIS
+    - DEVELOPER_CAPABILITY
+    - COMMUNITY_RELATIONS
+    - SPONSOR_SYNTHESIS
+    - PROJECT_SYNTHESIS
+  
+  routed:
+    solar:
+      - RESOURCE_SOLAR
+      - EQUIPMENT_SOLAR
+    wind:
+      - RESOURCE_WIND
+      - EQUIPMENT_WIND
+    storage:
+      - EQUIPMENT_STORAGE
+      - OFFTAKE_STORAGE
+    lfg:
+      - RESOURCE_BIOGAS
+      - EQUIPMENT_BIOGAS
+    digester:
+      - RESOURCE_BIOGAS
+      - EQUIPMENT_BIOGAS
+    rng:
+      - PIPELINE_INJECTION
+    community_solar:
+      - OFFTAKE_COMMUNITY
+    hybrid:
+      - COLOCATION_INTEGRATION
+
+# =============================================================================
+# EXAMPLE: SOLAR PROJECT APPLICABLE WEIGHTS
+# =============================================================================
+
+# For a standalone solar project, exclude non-applicable routed components:
+# Excluded: RESOURCE_WIND, RESOURCE_BIOGAS, EQUIPMENT_WIND, EQUIPMENT_STORAGE,
+#           EQUIPMENT_BIOGAS, OFFTAKE_STORAGE, OFFTAKE_COMMUNITY, PIPELINE_INJECTION,
+#           COLOCATION_INTEGRATION
+#
+# Raw weights for solar: 772 - 20 - 20 - 16 - 16 - 16 - 25 - 25 - 25 - 20 = 589
+# Then renormalize remaining components to sum to 100%
+
+# =============================================================================
+# SCORING FORMULAS
+# =============================================================================
+
+# Component Score:
+#   component_score = passed_questions / total_questions × 100%
+#
+# Effective Weight (with magnitude adjustment):
+#   For magnitude-relevant: effective_weight = normalized_weight × (1 + magnitude_share × M)
+#   For structural: effective_weight = normalized_weight
+#
+#   Where magnitude_share = component's $ exposure / total project $ in that category
+#   M = magnitude_blend_parameter (default 1.0)
+#
+# Topic Score:
+#   topic_score = Σ(component_score × effective_weight) / Σ(effective_weight) within topic
+#
+# Overall Score:
+#   overall_score = Σ(component_score × effective_weight) / Σ(effective_weight) across all applicable components
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+summary:
+  total_components: 46
+  core_components: 35
+  synthesis_components: 11
+  total_questions: 252
+  universal_components: 34
+  routed_components: 12
+  topics: 11
+  
+  weight_distribution:
+    highest_weighted_topics:
+      - OFFTAKE: 16.84%
+      - CAPITAL: 15.54%
+      - INTERCONNECTION: 12.95%
+    lowest_weighted_topics:
+      - PROJECT: 2.59%
+      - INSURANCE: 3.11%
+      - OPERATIONS: 4.27%
+    
+    highest_weighted_components:
+      - CONTRACTED_REVENUE: 3.24%
+      - DEBT_FINANCING: 3.24%
+      - EQUITY: 3.24%
+      - GRID_CONNECTION: 3.24%
+      - LOCAL_APPROVALS: 3.24%
+      - OFFTAKE_STORAGE: 3.24%
+      - OFFTAKE_COMMUNITY: 3.24%
+      - PIPELINE_INJECTION: 3.24%
+
+
+
